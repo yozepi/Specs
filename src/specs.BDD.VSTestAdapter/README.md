@@ -1,20 +1,27 @@
-# specs.BDD.VSTest
+# specs.BDD.VSTest - Tests done better
 
 [![NuGet](https://img.shields.io/nuget/v/specs.BDD.VSTest.svg)](https://www.nuget.org/packages/specs.BDD.VSTest)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
+[![build](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=build)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
-The VSTest adapter for [Specs](https://github.com/yozepi/Specs), an RSpec-style BDD framework for .NET. Write `describe` / `context` / `it` specs in C# or VB. This package discovers and runs them in Visual Studio Test Explorer, VS Code, and `dotnet test`, with source navigation, a nested Test Explorer hierarchy, `--filter` support, and `.runsettings` configuration.
+## The VSTest adapter for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, and `dotnet test`, with source navigation, a nested Test Explorer hierarchy, and `.runsettings` configuration.
+
+| Isn't this just better | than this? |
+|---|---|
+| ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
+
+Write `describe` / `context` / `it` specs in C# or VB. This package discovers and runs them as a nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, and `dotnet test`.
 
 ## Which package do I need?
 
-Reference **one** runner package per test project. Each one brings the `Specifications` authoring API and `specs.core` along with it.
-
 | Package | Use it when |
 |---|---|
-| `specs.BDD.VSTest` | You want the classic VSTest setup, or you rely on `--filter` and `.runsettings` |
-| `specs.BDD.MTP` | You want the whole spec tree as nodes in your IDE, filtering by path, a console tree report, or a test project you can `dotnet run` |
-| `specs.BDD.Templates` | You want `dotnet new specs-vstest` / `specs-mtp` project templates |
-| `specs.core` | You're building your own runner or host and want the same lifecycle semantics as the built-in runners |
+| [`specs.BDD.Templates`](https://www.nuget.org/packages/specs.BDD.Templates) | You want a fully configured, ready-to-run Specs.BDD project without manual setup. Run `dotnet new specs-mtp` or `dotnet new specs-vstest`, or select a Specs template in Visual Studio's **Add New Project** dialog. Each template includes the corresponding runner package and test project configuration |
+| [`specs.BDD.MTP`](https://www.nuget.org/packages/specs.BDD.MTP) | You're setting up a project manually instead of using a template, and want to use the [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) |
+| [`specs.BDD.VSTest`](https://www.nuget.org/packages/specs.BDD.VSTest)&nbsp;(this&nbsp;one) | You're setting up a project manually instead of using a template, and want to use the classic VSTest setup. |
+| [`specs.core`](https://www.nuget.org/packages/specs.core) | You're building your own runner or host and want the same lifecycle semantics as the built-in runners |
+
+The `specs-mtp` and `specs-vstest` templates already reference the corresponding runner package; you don't need to add it separately.
 
 Your specs behave the same on both hosts, so switching later only means swapping the package.
 
@@ -37,17 +44,15 @@ dotnet add package specs.BDD.VSTest
 dotnet add package NFluent          # optional: use any assertion library you like
 ```
 
-Mark the project as a test project:
-
-```xml
-<PropertyGroup>
-  <IsTestProject>true</IsTestProject>
-</PropertyGroup>
-```
-
 More: [From the Command Line](https://github.com/yozepi/Specs/wiki/Usage-Guide#from-the-command-line)
 
 ## Quick Start
+
+Here is an example of a specifications test (included when you use a template):
+
+
+<details open>
+  <summary><b>C# Example</b></summary>
 
 ```csharp
 using NFluent;
@@ -81,6 +86,11 @@ public class CalculatorSpecs : Specifications
     }
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 Imports NFluent
@@ -121,9 +131,8 @@ Public Class CalculatorSpecs
 End Class
 ```
 
-```shell
-dotnet test
-```
+</details>
+
 
 Every suite needs at least one `[Feature]` method, or Specs won't discover it.
 
@@ -145,46 +154,74 @@ More: [In Visual Studio](https://github.com/yozepi/Specs/wiki/Usage-Guide#in-vis
 
 ### Filter with `--filter`
 
-| Property | Matches |
-|---|---|
-| `FullyQualifiedName` | `Namespace.Class.FeatureMethod` (every spec in a `[Feature]` shares it) |
-| `ContextMethod` | The `[Feature]` method's name |
-| `ContextPath` | The `Feature → context → …` path |
-| `TestDescription` | The spec's own description |
-| `DisplayName` | The whole path, spec included |
-| `IsPending` | `true` / `false` |
+Every spec carries these properties for `dotnet test --filter`:
+
+| Property | Matches | Example |
+|---|---|---|
+| `FullyQualifiedName` | `Namespace.Class.FeatureMethod` (every spec in a `[Feature]` shares it) | `--filter "FullyQualifiedName~CalculatorSpecs.describe_addition"` |
+| `ContextMethod` | The `[Feature]` method's name | `--filter ContextMethod=describe_division` |
+| `ContextPath` | The `Feature → context → …` path | `--filter "ContextPath~when adding"` |
+| `TestDescription` | The spec's own description | `--filter "TestDescription~returns"` |
+| `DisplayName` | The whole path, spec included | `--filter "DisplayName~by zero"` |
+| `IsPending` | `true` / `false` | `--filter IsPending=true` |
 
 ```shell
-dotnet test --filter "FullyQualifiedName~CalculatorSpecs.describe_addition"  # a whole [Feature]
-dotnet test --filter "ContextPath~when dividing by zero"                     # one scenario
-dotnet test --filter IsPending=true                                          # what's left to write
+dotnet test --filter IsPending=true                       # what's left to write?
+dotnet test --filter IsPending=false                      # everything that actually runs
+dotnet test --filter "ContextPath~when dividing by zero"  # just one scenario
 ```
 
-`FullyQualifiedName` stops at the `[Feature]` method, so use `ContextPath` or `TestDescription` to target contexts or specs. An invalid filter reports an error and runs nothing.
+`FullyQualifiedName` only goes as deep as the `[Feature]` method, so use `ContextPath` or `TestDescription` to target specific contexts or specs.
 
 More: [Filtering on VSTest](https://github.com/yozepi/Specs/wiki/Usage-Guide#filtering-on-vstest---filter)
 
 ### Group a feature into one result
 
-Set a `[Feature]`, class, or assembly to `ReportingLevel.Feature` to report it as a single result with an indented pass/fail tree in its output.
+You can switch between two reporting styles: **test-level reporting** (default) or **feature-level reporting**. Feature-level reporting rolls every test in a `[Feature]` into one test result. Actual tests and contexts are listed in the result's `Test Details Summary`.
 
-```csharp
-[Feature("Subtraction (grouped)", Level = ReportingLevel.Feature)]
-public void describe_subtraction() { /* ... */ }
+<figure>
+    <figcaption>An example of feature level reporting</figcaption>
+
+![Feature level reporting](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd-summary.png)
+
+</figure>
+
+The reporting level can be set at multiple hierarchical locations, with each one overriding the higher levels.
+- Via configuration (see [Configuration](#configuration))
+```xml
+<RunSettings>
+  <SpecsBDD>
+    <ReportingLevel>Feature</ReportingLevel>
+  </SpecsBDD>
+</RunSettings>
 ```
 
-```vb
-<Feature("Subtraction (grouped)", Level:=ReportingLevel.Feature)>
-Public Sub describe_subtraction()
-    ' ...
-End Sub
+- Via an assembly-level `[ReportingLevelAttribute]`
+  (overrides configuration)
+```csharp
+[assembly:ReportingLevel(ReportingLevel.Feature)]
+```
+
+- Via a class-level `[ReportingLevelAttribute]`
+  (overrides configuration and assembly level `[ReportingLevelAttribute]`)
+```csharp
+    [ReportingLevel(ReportingLevel.Feature)]
+    public class OidcService : Specifications
+```
+
+- Via the `[FeatureAttribute]`
+  (overrides configuration, class, and assembly level `[ReportingLevelAttribute]`)
+```csharp
+// Feature level grouping
+[Feature("Authorize", Level = ReportingLevel.Feature)]
+public void describe_authorize() { /* ... */ }
 ```
 
 More: [Reporting Levels](https://github.com/yozepi/Specs/wiki/Usage-Guide#reporting-levels)
 
 ## Configuration
 
-Put settings in a `<SpecsBDD>` section of a `.runsettings` file:
+Put settings in a `SpecsBDD` element directly under `RunSettings` in a `.runsettings` file:
 
 ```xml
 <RunSettings>
@@ -200,13 +237,15 @@ Put settings in a `<SpecsBDD>` section of a `.runsettings` file:
 dotnet test --settings specs.runsettings
 ```
 
+In Visual Studio, select the file with **Test › Configure Run Settings**, or set `<RunSettingsFilePath>` in your project file.
+
 | Setting | Default | Description |
 |---|---|---|
-| `ReportingLevel` | unset (→ `Test`) | Fallback reporting level (`Test` or `Feature`) when no attribute sets one |
-| `ShowSourceLocations` | `false` | Adds `at <file>:line <n>` under each spec in grouped reports |
-| `ColorOutput` | `true` | Set to `false` for plain markers when your log shows escape codes |
+| `SpecsBDD/ReportingLevel` | unset (→ `Test`) | Fallback reporting level (`Test` or `Feature`) when no attribute sets one |
+| `SpecsBDD/ShowSourceLocations` | `false` | Adds `at <file>:line <n>` under each spec in grouped reports |
+| `SpecsBDD/ColorOutput` | `true` | Set to `false` for plain markers when your log shows escape codes |
 
-Missing or invalid values fall back to the default.
+Missing or invalid values fall back to the defaults.
 
 Full list: [Runner Settings on VSTest](https://github.com/yozepi/Specs/wiki/Usage-Guide#on-vstest)
 

@@ -326,6 +326,12 @@ Opt-in grouped mode: a root `[Feature]` becomes one `TestCase` (`Class::Method::
 
 > **📌 See**: `systemPatterns.md` section "Project Templates (`dotnet new`)" and decision #46; `techContext.md` "Project Templates".
 
+### 📌 NEW — Consumer documentation refresh (Nov 2026)
+
+- **Committed baseline (`a0f8fc4`)**: the root README was rewritten for library consumers, with sample specs, package selection, template installation, and wiki links. Removed references to the legacy `Spec` project and obsolete `net8.0` test targets.
+- **Unstaged follow-up (4 files)**: the Templates, MTP, and VSTest package READMEs now contain host-specific instructions, absolute GitHub screenshot URLs, and template-first examples. The authoring `specs.BDD.csproj` also removed explicit `IsPackable=false` and project-specific tags, making its standalone NuGet packaging status require explicit verification. No runtime code or test-count change is involved.
+- **Remaining work**: verify packed NuGet metadata, add or decide a package README for `specs.BDD`, and validate the package pages after the next release. Package README declarations are documented in [techContext.md](techContext.md#-new--package-readmes).
+
 ## Known Limitations
 
 | Limitation | Impact | Workaround / Future |
@@ -344,7 +350,7 @@ Opt-in grouped mode: a root `[Feature]` becomes one `TestCase` (`Class::Method::
 | 📌 Parameterless `ShouldThrow<T>()` "Go to Source" lands on the `[Feature]` method | Its built-in verifier lives in `specs.BDD`, which the PDB cross-assembly guard rejects | 📌 RESOLVED — falls back to the declared `It[...]` line (decision #42) |
 | 📌 Legacy `Spec` API removed | Downstream code on `Spec` must migrate | See `architecture.md` "Migration Strategy" |
 | 📌 NEW — Not yet published to nuget.org | Consumers must use project references or locally packed `0.0.0-alpha.*` packages | Push the first `v*` tag once the trust policy and `NUGET_USER` secret exist |
-| 📌 NEW — Packages carry no `Description` / `PackageTags` / readme | nuget.org listing would be bare | Add per-package metadata to each deliverable `.csproj` (📌 `Description` / `PackageTags` done for `specs.BDD.TestingPlatform` only; 📌 `PackageId` now set for the two runners) |
+| 📌 UPDATED — `specs.BDD` has no package README | The standalone authoring package lacks consumer-facing README content | Other packages already declare and pack READMEs; see [techContext.md](techContext.md#-new--package-readmes) |
 | 📌 NEW — VSTest Test Explorer nests only to the `[Feature]`; MTP in Visual Studio likewise | Context levels appear in the test name, not as tree nodes | VS Code + MTP shows the same; the full tree is available to MTP clients that honour group nodes and in console output |
 | 📌 NEW — MTP runner supports only discover / run requests and UID, tree-node, composite, and nop filters | Other request or filter types throw `NotSupportedException` | Use `--treenode-filter`; `--filter` is VSTest-only |
 | 📌 NEW — MTP tests need their own folder / solution | `dotnet test` on `Specs.sln` does not run them | Run from `tests/mtp` (CI does) |
