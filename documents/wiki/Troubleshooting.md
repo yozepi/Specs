@@ -162,11 +162,11 @@ dotnet test --filter "TestDescription~returns the sum"
 
 ### Test Explorer
 
-#### Symptom: Visual Studio and VS Code show different trees for the same project
+#### Symptom: The `[Feature]` node shows the method name instead of its description
 
-**Cause:** Visual Studio nests four levels (`namespace › class › [Feature]`) and puts the rest of the path in each test's name. VS Code ignores that hierarchy hint and lists specs under their class with the full `describe → context → spec` name.
+**Cause:** Visual Studio and VS Code both nest specs as `namespace › class › [Feature]` and put the rest of the path in each test's name. Only Visual Studio on VSTest labels the `[Feature]` node with its description (`Addition`). VS Code (either host) and Visual Studio on MTP label it with the method name (`describe_addition`).
 
-**Resolution:** Expected behavior. Both show the full path in the test name, so filtering and searching by context text works in either IDE.
+**Resolution:** Expected behavior. Every test's name starts with the `[Feature]` description (`Addition → context → spec`), so filtering and searching by context text works in either IDE.
 
 ---
 

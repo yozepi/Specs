@@ -14,6 +14,23 @@
 - Prefer the method-based `Specifications` API in all examples. Mention the legacy property-based `Spec` class only where needed for completeness.
 - All code samples must be compilable C# drawn from or consistent with the repo (e.g. `tests/specs.BDD.IntegrationTests/`, `src/specs.BDD.Templates/templates/`). Do not invent APIs.
 
+### Test Explorer Nesting (verified behavior)
+
+Every page that describes how specs appear in an IDE or on the command line must match this behavior, which was verified in both IDEs on both hosts:
+
+| Where | What it shows | `[Feature]` node label |
+|---|---|---|
+| Visual Studio + VSTest | namespace › class › `[Feature]` › tests | The `[Feature]` description (`Addition`) |
+| Visual Studio + MTP | namespace › class › `[Feature]` › tests | The method name (`describe_addition`) |
+| VS Code (C# Dev Kit) + VSTest or MTP | namespace › class › `[Feature]` › tests | The method name (`describe_addition`) |
+| `dotnet test` (either host) | A flat list | — |
+| `dotnet run -- --list-tests` (MTP) | The full nested tree, contexts included | — |
+
+- In both IDEs, each test's name is its full `Feature → context → spec` path.
+- Never claim that contexts appear as tree nodes in an IDE, that the IDE tree is "fully nested", or that MTP gives a deeper IDE tree than VSTest. Contexts appear only in test names and in MTP's console tree.
+- Never say VS Code ignores the hierarchy or lists specs directly under their class.
+- If you show the tree example in `Usage-Guide.md` (`### In Visual Studio`), keep it four levels deep below the project, ending in a leaf such as `Addition → when adding two positive numbers → returns the sum`.
+
 ### Canonical Examples
 
 Wiki samples must match the READMEs so the two never drift apart.
@@ -110,7 +127,7 @@ Open `Home.md` with the opening section of `src/specs.BDD.Templates/README.md` (
    - The release badge (alt text `Release`) using `https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release`, linking to `https://github.com/yozepi/Specs/actions/workflows/release.yml`, followed on the next line by the MIT license badge (alt text `License`) using `https://img.shields.io/badge/license-MIT-blue.svg`, linking to `https://github.com/yozepi/Specs/blob/main/LICENSE`.
 4. Tagline as an `##` heading: `An RSpec and Jest style BDD testing framework for .NET.` Drop the "templates for" wording.
 5. The two-column `Isn't this just better | than this?` table with the Specs and NUnit Test Explorer screenshots. Use absolute `https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/...` URLs (`VS-Test-specs-bdd.png`, `VS-Test-NUnit.png`) so the images render in the GitHub Wiki.
-6. The summary paragraph, reworded to describe Specs itself (not "the generated project"): `describe` / `context` / `it` specs in C# or VB, the nested tree in Visual Studio, VS Code, and `dotnet test`, and that MTP projects also run with `dotnet run`.
+6. The summary paragraph, reworded to describe Specs itself (not "the generated project"): `describe` / `context` / `it` specs in C# or VB, nesting under namespace › class › `[Feature]` in Visual Studio and VS Code with the full `Feature → context → spec` path in each test's name (never claim contexts appear as tree nodes), running with `dotnet test`, and that MTP projects also run with `dotnet run`.
 
 The opening section replaces any one-line tagline and comes right before `## What Is This?`. Don't mark packages as unreleased anywhere on the page.
 
@@ -142,6 +159,10 @@ Getting-Started targets **contributors** (clone, build, run the repo's own tests
 ### Source Code Link
 
 Link the repository from the top-of-page contributor note (the blockquote under the title), for example: `Source code: [github.com/yozepi/Specs](https://github.com/yozepi/Specs).` This replaces the "Source code" row formerly in the `Home.md` Quick Links.
+
+### IDE Notes
+
+In the Visual Studio and VS Code steps, describe the test tree according to `### Test Explorer Nesting`. Because `Specs.sln` uses VSTest, Visual Studio shows `Namespace › Class › [Feature]`, while VS Code shows the `[Feature]` method name (for example `describe_addition`). In both, each spec is named `Feature → context → spec`.
 
 ## Usage-Guide
 
@@ -180,11 +201,11 @@ Open with `### Which Package Do I Need?`, adapted from the "Which package do I n
 - Don't repeat the "specs behave the same on both hosts" sentence or the README's "More:" link. `### Pick a Test Host` already covers both.
 - Keep the README and this table in sync, as with `### Canonical Examples`.
 
-Then cover choosing a test host in `### Pick a Test Host`, keeping that exact heading because `src/specs.BDD.Templates/README.md` links to `Usage-Guide#pick-a-test-host` (table: VSTest via `specs.BDD.VSTest` vs Microsoft.Testing.Platform via `specs.BDD.MTP`, with when to pick each), then:
+Then cover choosing a test host in `### Pick a Test Host`, keeping that exact heading because `src/specs.BDD.Templates/README.md` links to `Usage-Guide#pick-a-test-host` (table: VSTest via `specs.BDD.VSTest` vs Microsoft.Testing.Platform via `specs.BDD.MTP`, with when to pick each). In the MTP row, give filtering by tree path, a console tree from `dotnet run`, and a test project you can `dotnet run` as reasons to pick it. Never offer a deeper IDE tree as a reason (see `### Test Explorer Nesting`). Then:
 
 - **CLI** — `dotnet new install` for templates, `dotnet add package` for existing projects, and the MTP `global.json` `test.runner` setting for `dotnet test` on .NET 10.
-- **Visual Studio** — create/open the test project, add the package via NuGet Package Manager, build, run and debug from Test Explorer, and describe how the spec tree nests (namespace › class › `[Feature]` › `describe → context → spec`).
-- **VS Code** — required extension (C# Dev Kit), add the package, run and debug from the Testing view, and note how its tree differs from Visual Studio's.
+- **Visual Studio** — create/open the test project, add the package via NuGet Package Manager, build, run and debug from Test Explorer, and describe how the spec tree nests: namespace › class › `[Feature]`, with the `Feature → context → spec` path in each test's name. Note that on MTP the `[Feature]` node shows the method name (`describe_addition`) instead of its description.
+- **VS Code** — required extension (C# Dev Kit), add the package, and run and debug from the Testing view. Say it nests the same way as Visual Studio, down to the `[Feature]`, but labels the `[Feature]` node with the method name on both hosts.
 
 ### 3. Core Concepts
 
@@ -234,4 +255,4 @@ Not applicable — deliverables are NuGet packages (`specs.core`, `specs.BDD.VST
 
 ### Additional Issues
 
-Focus on consumer-facing issues: specs not discovered (missing `[Feature]`, wrong package for the host), MTP not used by `dotnet test` (missing `global.json` runner setting), multiple solutions at repo root requiring an explicit solution argument, and Test Explorer nesting differences between Visual Studio and VS Code.
+Focus on consumer-facing issues: specs not discovered (missing `[Feature]`, wrong package for the host), MTP not used by `dotnet test` (missing `global.json` runner setting), multiple solutions at repo root requiring an explicit solution argument, and Test Explorer showing the `[Feature]` node's method name (`describe_addition`) instead of its description. That happens in VS Code on both hosts and in Visual Studio on MTP. Frame it as expected behavior, with every IDE nesting to the `[Feature]` and each test's name starting with the `[Feature]` description (see `### Test Explorer Nesting`). Don't frame it as Visual Studio and VS Code showing different trees.

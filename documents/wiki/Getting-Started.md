@@ -105,7 +105,7 @@ Without a `v*` tag in history, MinVer produces versions like `0.0.0-alpha.0.N`. 
 **Required extension:** C# Dev Kit (`ms-dotnettools.csdevkit`).
 
 1. Open the repo folder. [.vscode/settings.json](../../.vscode/settings.json) sets `dotnet.defaultSolution` to `Specs.sln`.
-2. Use the **Testing** view to run or debug specs. VS Code ignores Test Explorer hierarchy hints, so each spec shows its full `Feature → context → spec` path in its name.
+2. Use the **Testing** view to run or debug specs. Specs nest under `Namespace › Class › [Feature]` method (for example `describe_addition`), and each spec shows its full `Feature → context → spec` path in its name.
 3. Pre-configured tasks in [.vscode/tasks.json](../../.vscode/tasks.json):
 
 | Task | Command |

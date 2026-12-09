@@ -20,7 +20,7 @@
 |---|---|
 | ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
 
-Write `describe` / `context` / `it` specs in C# or VB. Specs discovers and runs them as a nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, and `dotnet test`. Projects on Microsoft.Testing.Platform (`specs.BDD.MTP`) also run with `dotnet run`.
+Write `describe` / `context` / `it` specs in C# or VB. In Visual Studio and VS Code, specs nest under namespace › class › `[Feature]`, and each test's name is its full `Feature → context → spec` path. They also run with `dotnet test`. Projects on Microsoft.Testing.Platform (`specs.BDD.MTP`) also run with `dotnet run`.
 
 ## What Is This?
 

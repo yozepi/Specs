@@ -15,8 +15,8 @@ namespace specs.BDD.TestingPlatform.Execution
     /// IDE clients get the full tree as group nodes with parent links, plus a method identifier on
     /// every leaf. Visual Studio ignores the group nodes and nests only Namespace › Class › Method › test,
     /// showing the method level only when two or more tests share it, so the [Feature] is the method.
-    /// Each spec's name still carries its full context path, because VS Code shows only
-    /// Namespace › Class › test. Console clients get flat leaves whose display
+    /// VS Code (C# Dev Kit) nests the same way, so each spec's name carries its full context path.
+    /// Console clients get flat leaves whose display
     /// name is the full tree path, since the console lists tests without hierarchy.
     /// </remarks>
     internal sealed class TestNodeFactory

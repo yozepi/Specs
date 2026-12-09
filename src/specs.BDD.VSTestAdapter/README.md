@@ -4,13 +4,13 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
-## The VSTest adapter for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, and `dotnet test`, with source navigation, a nested Test Explorer hierarchy, and `.runsettings` configuration.
+## The VSTest adapter for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, and `dotnet test`, with source navigation, Test Explorer nesting down to the `[Feature]`, and `.runsettings` configuration.
 
 | Isn't this just better | than this? |
 |---|---|
 | ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
 
-Write `describe` / `context` / `it` specs in C# or VB. This package discovers and runs them as a nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, and `dotnet test`.
+Write `describe` / `context` / `it` specs in C# or VB. In Visual Studio and VS Code, specs nest under namespace › class › `[Feature]`, and each test's name is its full `Feature → context → spec` path. `dotnet test` runs the same specs from the command line.
 
 ## Which package do I need?
 
@@ -146,7 +146,7 @@ In Visual Studio's Test Explorer, specs nest as namespace › class › `[Featur
 
 ![VS Test Explorer showing specs](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-test-explorer.png)
 
-In VS Code (with C# Dev Kit), specs sit under their class with the full `describe → context → spec` path as their name.
+VS Code (with C# Dev Kit) nests the same way, but labels the `[Feature]` level with its method name (for example `describe_addition`). Each test's name is still the full `Feature → context → spec` path.
 
 ![VSCode Test Explorer showing specs](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VSCode-test-explorer.png)
 
