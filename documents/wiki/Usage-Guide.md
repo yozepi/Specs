@@ -145,7 +145,7 @@ Specs runs on either of .NET's two test hosts. You reference **one** runner pack
 | Test host | Package | Template | Go with it if… |
 |-----------|---------|----------|----------------|
 | VSTest | `specs.BDD.VSTest` | `specs-vstest` | You want the classic `dotnet test` / Test Explorer setup with zero fuss, or you rely on `--filter` and `.runsettings` |
-| Microsoft.Testing.Platform (MTP) | `specs.BDD.MTP` | `specs-mtp` | You want the whole spec tree as nodes in your IDE, filtering by path, a pretty console tree, or a test project you can just `dotnet run` |
+| Microsoft.Testing.Platform (MTP) | `specs.BDD.MTP` | `specs-mtp` | You want filtering by tree path, a pretty console tree from `dotnet run`, or a test project you can just `dotnet run` |
 
 Not sure? Start with VSTest. Your specs don't care which one you pick — they behave exactly the same on both, so switching later is just a package swap.
 
@@ -239,7 +239,7 @@ The package turns your project into a little test app (an `Exe`) for you, so `do
 3. Build.
 4. Open **Test › Test Explorer** and hit run. Right-click anything to debug it. Double-click a spec and you land right on its `It` line. You'll also get CodeLens run/debug links above each `[Feature]` method.
 
-Visual Studio only nests tests four levels deep, so your tree looks like this:
+Visual Studio only nests tests four levels deep, and that's true on both hosts: VSTest and MTP give you the same tree shape. It looks like this:
 
 ```text
 MyApp.Specs (project)
@@ -249,7 +249,7 @@ MyApp.Specs (project)
             └── Addition → when adding two positive numbers → returns the sum
 ```
 
-Everything below the `[Feature]` shows up in the spec's name, so you never lose the context. Grouped reports use emoji (`✅` / `❌`) here, since Visual Studio doesn't do colored console output.
+Everything below the `[Feature]` shows up in the spec's name, so you never lose the context. MTP doesn't add deeper levels here; contexts only show up as their own nodes in `dotnet run -- --list-tests`. The one difference between hosts: on MTP, the `[Feature]` node shows the method name (`describe_addition`) instead of its description. Grouped reports use emoji (`✅` / `❌`) here, since Visual Studio doesn't do colored console output.
 
 ### In VS Code
 
@@ -259,7 +259,7 @@ You'll want the **C# Dev Kit** extension (`ms-dotnettools.csdevkit`).
 2. Add the package: `dotnet add package specs.BDD.VSTest` (or `specs.BDD.MTP`) in the terminal, or **NuGet: Add NuGet Package** from the Command Palette.
 3. Open the **Testing** view (the beaker) and run or debug away. Breakpoints work anywhere — inside `It`, `Act`, and every hook.
 
-One difference from Visual Studio: VS Code doesn't nest by `[Feature]`, so your specs sit right under their class with the full `describe → context → spec` path as their name. Grouped reports get nice green/red markers.
+VS Code nests the same way as Visual Studio, down to the `[Feature]`, with the full `Feature → context → spec` path as each spec's name. On both hosts it labels the `[Feature]` node with the method name (`describe_addition`). Grouped reports get nice green/red markers.
 
 ---
 

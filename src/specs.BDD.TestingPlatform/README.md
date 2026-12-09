@@ -1,16 +1,16 @@
-# specs.BDD.MTP - Tests done better
+# specs.BDD.MTP - Jest-style describe/it testing for .NET
 
 [![NuGet](https://img.shields.io/nuget/v/specs.BDD.MTP.svg)](https://www.nuget.org/packages/specs.BDD.MTP)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
-## The [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) runner for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, dotnet run, and `dotnet test` (configuration required), with source navigation, a nested Test Explorer hierarchy, and `testconfig.json` / environment-variable configuration.
+The [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) runner for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, dotnet run, and `dotnet test` (configuration required), with source navigation, Test Explorer nesting down to the `[Feature]`, and `testconfig.json` / environment-variable configuration.
 
 | Isn't this just better | than this? |
 |---|---|
 | ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
 
-Write `describe` / `context` / `it` specs in C# or VB. This package discovers and runs them as a fully nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, `dotnet test`, and `dotnet run`.
+Write `describe` / `context` / `it` specs in C# or VB. In Visual Studio and VS Code, specs nest under namespace › class › `[Feature]`, and each test's name is its full `Feature → context → spec` path. `dotnet test` lists the same paths, and `dotnet run -- --list-tests` prints the whole tree.
 
 ## Which package do I need?
 
@@ -153,11 +153,11 @@ More: [Writing Specs](https://github.com/yozepi/Specs/wiki/Usage-Guide#writing-s
 
 ### Run in your IDE
 
-In Visual Studio's Test Explorer, specs nest as namespace › class › `[Feature]`, and the rest of the path (`Feature → context → spec`) is shown in each test's name. Double-click a spec to jump to its `It` line, and use the CodeLens links above each `[Feature]` method to run or debug it.
+In Visual Studio's Test Explorer, specs nest as namespace › class › `[Feature]` method (for example `describe_addition`), and the rest of the path (`Feature → context → spec`) is shown in each test's name. Double-click a spec to jump to its `It` line, and use the CodeLens links above each `[Feature]` method to run or debug it.
 
 ![VS Test Explorer showing specs](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-test-explorer.png)
 
-In VS Code (with C# Dev Kit), specs sit under their class with the full `describe → context → spec` path as their name.
+VS Code (with C# Dev Kit) shows the same tree: namespace › class › `[Feature]` method, with the full `Feature → context → spec` path as each test's name.
 
 ![VSCode Test Explorer showing specs](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VSCode-test-explorer.png)
 
