@@ -11,7 +11,7 @@
     <PackageIcon>Specs-BDD.png</PackageIcon>
 
     <!-- Shared tags; each .csproj appends its own via $(PackageTags) -->
-    <PackageTags>bdd;specs;specifications;testing;tdd;rspec;nspec</PackageTags>
+    <PackageTags>bdd;specs;specifications;testing;tdd;rspec;nspec;unit-testing;test-framework;describe;jest;visual-basic</PackageTags>
     <PackageReleaseNotes>https://github.com/yozepi/Specs/releases</PackageReleaseNotes>
     <PackageReleaseNotes Condition="'$(GITHUB_REF_TYPE)' == 'tag'">https://github.com/yozepi/Specs/releases/tag/$(GITHUB_REF_NAME)</PackageReleaseNotes>
 

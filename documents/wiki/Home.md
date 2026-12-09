@@ -1,4 +1,4 @@
-# Specs.BDD - Tests done better
+# Specs.BDD - Jest-style describe/it testing for .NET
 
 <!--
   PUBLISHING: .github/workflows/wiki.yml syncs documents/wiki/ to the GitHub Wiki on every push to main

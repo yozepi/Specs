@@ -1,10 +1,10 @@
-# specs.BDD.MTP - Tests done better
+# specs.BDD.MTP - Jest-style describe/it testing for .NET
 
 [![NuGet](https://img.shields.io/nuget/v/specs.BDD.MTP.svg)](https://www.nuget.org/packages/specs.BDD.MTP)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
-## The [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) runner for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, dotnet run, and `dotnet test` (configuration required), with source navigation, Test Explorer nesting down to the `[Feature]`, and `testconfig.json` / environment-variable configuration.
+The [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) runner for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, dotnet run, and `dotnet test` (configuration required), with source navigation, Test Explorer nesting down to the `[Feature]`, and `testconfig.json` / environment-variable configuration.
 
 | Isn't this just better | than this? |
 |---|---|

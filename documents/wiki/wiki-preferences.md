@@ -120,7 +120,7 @@ End `Home.md` with a `## Contributing` section: one informal sentence inviting c
 
 Open `Home.md` with the opening section of `src/specs.BDD.Templates/README.md` (everything above "Which package do I need?"), adapted to describe the framework rather than the templates package:
 
-1. Title: `# Specs.BDD - Tests done better`.
+1. Title: `# Specs.BDD - Jest-style describe/it testing for .NET`.
 2. Keep the wiki publishing HTML comment directly under the title.
 3. Badges in two groups separated by a blank line, in this order:
    - NuGet badges (one per line, no blank lines between them) for `specs.BDD.Templates`, `specs.BDD.VSTest`, `specs.BDD.MTP`, and `specs.core`. Each must show its package name on the badge itself. Use `https://img.shields.io/nuget/v/<package>.svg?label=<package>` with alt text `NuGet <package>`, linking to `https://www.nuget.org/packages/<package>`.
