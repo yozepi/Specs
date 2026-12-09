@@ -239,7 +239,7 @@ The package turns your project into a little test app (an `Exe`) for you, so `do
 3. Build.
 4. Open **Test › Test Explorer** and hit run. Right-click anything to debug it. Double-click a spec and you land right on its `It` line. You'll also get CodeLens run/debug links above each `[Feature]` method.
 
-Visual Studio only nests tests four levels deep, so your tree looks like this:
+Visual Studio only nests tests four levels deep, and that's true on both hosts: VSTest and MTP give you the same tree shape. It looks like this:
 
 ```text
 MyApp.Specs (project)
@@ -249,7 +249,7 @@ MyApp.Specs (project)
             └── Addition → when adding two positive numbers → returns the sum
 ```
 
-Everything below the `[Feature]` shows up in the spec's name, so you never lose the context. On MTP, the `[Feature]` node shows the method name (`describe_addition`) instead of its description. Grouped reports use emoji (`✅` / `❌`) here, since Visual Studio doesn't do colored console output.
+Everything below the `[Feature]` shows up in the spec's name, so you never lose the context. MTP doesn't add deeper levels here; contexts only show up as their own nodes in `dotnet run -- --list-tests`. The one difference between hosts: on MTP, the `[Feature]` node shows the method name (`describe_addition`) instead of its description. Grouped reports use emoji (`✅` / `❌`) here, since Visual Studio doesn't do colored console output.
 
 ### In VS Code
 

@@ -168,7 +168,7 @@ Using Specs:
 
 Contributing:
 
-- [Getting Started](https://github.com/yozepi/Specs/wiki/Getting-Started): clone, build, and test the repo
+- [Building from Source](https://github.com/yozepi/Specs/wiki/Building-from-Source): clone, build, and test the repo
 - [Architecture](https://github.com/yozepi/Specs/wiki/Architecture), [Testing](https://github.com/yozepi/Specs/wiki/Testing), and the rest of the [wiki](https://github.com/yozepi/Specs/wiki)
 
 ## License

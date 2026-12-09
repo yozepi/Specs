@@ -258,4 +258,4 @@ dotnet test --filter "TestDescription~returns the sum"
 
 - [Usage Guide](Usage-Guide) — Installation, filtering, and settings reference
 - [Architecture](Architecture) — How discovery and execution work
-- [Getting Started](Getting-Started) — Repo build issues for contributors
+- [Building from Source](Building-from-Source) — Repo build issues for contributors

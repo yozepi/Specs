@@ -29,7 +29,17 @@ Every page that describes how specs appear in an IDE or on the command line must
 - In both IDEs, each test's name is its full `Feature → context → spec` path.
 - Never claim that contexts appear as tree nodes in an IDE, that the IDE tree is "fully nested", or that MTP gives a deeper IDE tree than VSTest. Contexts appear only in test names and in MTP's console tree.
 - Never say VS Code ignores the hierarchy or lists specs directly under their class.
-- If you show the tree example in `Usage-Guide.md` (`### In Visual Studio`), keep it four levels deep below the project, ending in a leaf such as `Addition → when adding two positive numbers → returns the sum`.
+- If you show the tree example in `Usage-Guide.md` (`### In Visual Studio`), keep it four levels deep below the project, ending in a leaf such as `Addition → when adding two positive numbers → returns the sum`. State explicitly that the tree is the same on both hosts, using exactly this wording before and after the tree block:
+
+```markdown
+Visual Studio only nests tests four levels deep, and that's true on both hosts: VSTest and MTP give you the same tree shape. It looks like this:
+
+<!-- tree example goes here -->
+
+Everything below the `[Feature]` shows up in the spec's name, so you never lose the context. MTP doesn't add deeper levels here; contexts only show up as their own nodes in `dotnet run -- --list-tests`. The one difference between hosts: on MTP, the `[Feature]` node shows the method name (`describe_addition`) instead of its description.
+```
+
+Keep the existing sentence about grouped reports using emoji in Visual Studio right after that paragraph.
 
 ### Canonical Examples
 
@@ -75,10 +85,46 @@ These rules apply to pages that already exist, not just to newly generated ones.
 - Replace drifted samples with their canonical source. For example, the `Home.md` "Here's a taste" sample must be the full templates README `CalculatorSpecs`, including the constructor `BeforeEach` reset and separate field declarations.
 - Rewrite the `Usage-Guide.md` pending and expected-exception samples so they contain the root README lines verbatim. Keep any extra specs that illustrate more behavior.
 - Replace the `Home.md` one-line tagline with the `### Opening Section` below, and remove "first release pending" wording.
-- Apply `### Audience`, `### Sections to Omit`, `### Using Specs Section`, and `### Contributing Section` (under `## Home`) to the existing `Home.md`. Remove "Architecture at a Glance", "Tech Stack", "Status", "Quick Links", and the "Pages" heading with its "Development" / "Operations" lists. Add `## Using Specs` and `## Contributing`, and move the Tech Stack table to `Getting-Started.md`.
+- Apply `### Audience`, `### Sections to Omit`, `### Using Specs Section`, and `### Contributing Section` (under `## Home`) to the existing `Home.md`. Remove "Architecture at a Glance", "Tech Stack", "Status", "Quick Links", and the "Pages" heading with its "Development" / "Operations" lists. Add `## Using Specs` and `## Contributing`, and move the Tech Stack table to `Building-from-Source.md`.
 - On `Home.md`, put the NuGet badges first (each labeled with its package name, including `specs.core`), then the release badge and the license badge in a separate group (see `### Opening Section`, item 3).
-- On `Home.md`, remove `## Quick Links` entirely. The source code link moves to `Getting-Started.md` (see `## Getting-Started`, `### Source Code Link`).
+- On `Home.md`, remove `## Quick Links` entirely. The source code link moves to `Building-from-Source.md` (see `## Building-from-Source`, `### Source Code Link`).
 - On `Home.md`, remove the `## Pages` heading and promote `### Using Specs` to `## Using Specs` (see `### Using Specs Section`), followed by the existing `## Contributing`.
+- Group `_Sidebar.md` into two collapsible groups after `Home`, using exactly this layout (no "Development" or "Operations" groups):
+
+```markdown
+<!-- GitHub Wiki Sidebar -->
+
+**Specs**
+
+[Home](Home)
+
+---
+
+<details open>
+<summary><strong>Using Specs</strong></summary>
+
+- [Usage Guide](Usage-Guide)
+- [Troubleshooting](Troubleshooting)
+
+</details>
+
+<details open>
+<summary><strong>Contributing</strong></summary>
+
+- [Building from Source](Building-from-Source)
+- [Architecture](Architecture)
+- [Design Patterns](Design-Patterns)
+- [Testing](Testing)
+- [Deployment](Deployment)
+- [Decision Log](Decision-Log)
+
+</details>
+```
+
+- If `Getting-Started.md` exists, rename it to `Building-from-Source.md` (`git mv`, to keep history) and update every link to it, including the wiki pages' Related Pages lists and the root `README.md` (`https://github.com/yozepi/Specs/wiki/Building-from-Source`). Leave no `Getting-Started` links anywhere. See `## Building-from-Source`.
+- On `Building-from-Source.md`, apply `### Audience Note`, `### Test Results`, and `### No Leftover TODOs`: replace the consumer blockquote, drop the results column and the solution totals sentence, and remove any `<!-- TODO ... -->` comments.
+- On `Home.md`, replace the comparison table with the exact table in `### Introduction Tone`, and replace the closing "Ready to try it?" line with the Quick Launch version.
+- On `Usage-Guide.md` (`### In Visual Studio`), replace the sentences around the tree example with the exact wording in `### Test Explorer Nesting`.
 - On `Usage-Guide.md`, add `### Which Package Do I Need?` as the first subsection of `## Installation` (see `### 2. Installation` under `## Usage-Guide`).
 - Change only what these rules require; leave the rest of each page's prose and structure intact.
 
@@ -93,9 +139,9 @@ These rules apply to pages that already exist, not just to newly generated ones.
 Do NOT include these on `Home.md`:
 
 - `## Architecture at a Glance` (no architecture diagram and no Architecture link outside `## Contributing`)
-- `## Tech Stack`, which goes in `Getting-Started.md` as `## Tech Stack`, placed after the prerequisites
-- `## Status`. Don't move it anywhere: test counts are already in `Getting-Started.md` and `Testing.md`, and build/versioning details are in `Deployment.md`
-- `## Quick Links`. Every link it held is already on the page: the Usage Guide and Troubleshooting under `## Using Specs`, and the NuGet packages as badges. The source code link goes to `Getting-Started.md` instead
+- `## Tech Stack`, which goes in `Building-from-Source.md` as `## Tech Stack`, placed after the prerequisites
+- `## Status`. Don't move it anywhere: test status is covered in `Building-from-Source.md` and `Testing.md`, and build/versioning details are in `Deployment.md`
+- `## Quick Links`. Every link it held is already on the page: the Usage Guide and Troubleshooting under `## Using Specs`, and the NuGet packages as badges. The source code link goes to `Building-from-Source.md` instead
 - `## Pages`, including its `### Development` and `### Operations` lists. The consumer links get their own `## Using Specs` section (see `### Using Specs Section`)
 
 ### Using Specs Section
@@ -109,7 +155,7 @@ Place a `## Using Specs` section right before `## Contributing`. Use a bullet li
 
 End `Home.md` with a `## Contributing` section: one informal sentence inviting contributors, then a bullet list of links with short descriptions:
 
-- [Getting Started](Getting-Started): clone, build, and test the repo
+- [Building from Source](Building-from-Source): clone, build, and test the repo
 - [Architecture](Architecture): C4 context, container, and component views
 - [Design Patterns](Design-Patterns): the patterns behind the core and runners
 - [Testing](Testing): how the framework's own test suites are organized and run
@@ -138,15 +184,29 @@ The opening section replaces any one-line tagline and comes right before `## Wha
 - Use the same informal, developer-to-developer voice as the Usage Guide.
 - Help the reader grasp the intent quickly by relating Specs to popular frameworks they likely know:
   - **RSpec** (Ruby) and **Jasmine / Jest / Mocha** (JavaScript) — the `describe` / `context` / `it` style Specs brings to .NET.
-  - **NSpec** — the closest .NET ancestor; Specs keeps its grammar and adds a modern core, two runners, and first-class async.
+  - **NSpec** — the closest .NET ancestor; Specs keeps its grammar and leads with Test Explorer integration (Visual Studio and VS Code) and support for both test hosts (VSTest and MTP), plus first-class async. Do NOT list pending specs as an advantage: NSpec has had `xit` and `todo` for years.
   - **xUnit / NUnit / MSTest** — what Specs is *not*: flat test methods with a single setup/teardown.
-  - **SpecFlow / Reqnroll** — Gherkin-based BDD; Specs is pure C#/VB with no `.feature` files or glue code.
-- Keep comparisons factual and brief (a sentence or a short table); don't disparage other frameworks.
+  - **SpecFlow / Reqnroll** — no step-definition glue; specs are plain, refactorable code. Do NOT say "without the Gherkin" or "no `.feature` files"; a Gherkin flavor of Specs is planned.
+- Present the comparisons as this exact table, right after the "If you've used any of these, you already get the idea:" sentence:
+
+```markdown
+| If you know… | Then Specs is… |
+|--------------|----------------|
+| **RSpec** (Ruby), **Jasmine / Jest / Mocha** (JavaScript) | That same `describe` → `context` → `it` style, in C# and VB |
+| **NSpec** | Its closest .NET relative. Same grammar, plus Test Explorer integration in Visual Studio and VS Code, support for both of .NET's test hosts, and first-class async |
+| **xUnit / NUnit / MSTest** | A different shape. Instead of flat `[Test]` methods with one setup/teardown, you get nested contexts and five lifecycle hooks |
+| **SpecFlow / Reqnroll** | No step-definition glue. Your specs are plain code you can refactor like any other code |
+```
+
+- Keep comparisons factual and brief; don't disparage other frameworks.
+- End the introduction (after the "What else comes in the box" list and the "Specs is tested with Specs" line) with exactly: `Ready to try it? Jump to the [Quick Launch](Usage-Guide#quick-launch) in the Usage Guide.` The Quick Launch is the consumer getting-started page; don't link a "Getting Started" page from the introduction.
 - Show the intro sample ("Here's a taste") in both C# and VB using the canonical `CalculatorSpecs` and the expandable layout (see `### Canonical Examples` and `### Expandable C#/VB Layout`).
 
-## Getting-Started
+## Building-from-Source
 
-<!-- Replaces global Getting-Started section; this page is for contributors building the repo -->
+<!-- Replaces the global Getting-Started section. Generate as documents/wiki/Building-from-Source.md; do NOT generate Getting-Started.md -->
+
+Consumers click anything called "Getting Started", so the contributor build page is named **Building from Source**: file `Building-from-Source.md`, title `# Building from Source`, and link text `[Building from Source](Building-from-Source)` everywhere (Home `## Contributing`, `_Sidebar.md`, and every page's Related Pages list). The consumer getting-started path is the Usage Guide's `## Quick Launch`.
 
 ### Additional Prerequisites
 
@@ -154,7 +214,23 @@ None beyond the .NET SDK pinned in `global.json`.
 
 ### Audience Note
 
-Getting-Started targets **contributors** (clone, build, run the repo's own tests). Consumers wanting to use the framework should be directed to [Usage Guide](Usage-Guide) from the top of the page.
+Building-from-Source targets **contributors** (clone, build, run the repo's own tests). Direct consumers to the Quick Launch from a second blockquote right under the contributor note:
+
+```markdown
+> **Want to use Specs in your own tests?** Start with the [Quick Launch](Usage-Guide#quick-launch) in the Usage Guide instead — it covers installing the packages, scaffolding a project, and writing specs.
+```
+
+### Test Results
+
+Don't list exact test counts (totals, passed, skipped, or per-project numbers); they go stale with every PR. Under `### Expected results` (in `## Running Tests`), use a three-column `Test Suite | Project | Host` table with no results column, one row per test project, followed by exactly:
+
+```markdown
+Both solutions should be all green, with pending specs showing as Skipped. Skipped results are expected; failures are not. See [Testing](Testing) for details.
+```
+
+### No Leftover TODOs
+
+Don't leave `TODO` comments or other unverified notes in published pages. Verify the fact or drop the claim.
 
 ### Source Code Link
 

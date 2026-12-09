@@ -1,8 +1,8 @@
-# Getting Started
+# Building from Source
 
 > Clone, build, and test the Specs repository. This page is for **contributors** working on the framework itself. Source code: [github.com/yozepi/Specs](https://github.com/yozepi/Specs).
 
-> **Want to use Specs in your own tests?** Go to the [Usage Guide](Usage-Guide) instead — it covers installing the packages, scaffolding a project, and writing specs.
+> **Want to use Specs in your own tests?** Start with the [Quick Launch](Usage-Guide#quick-launch) in the Usage Guide instead — it covers installing the packages, scaffolding a project, and writing specs.
 
 ## Prerequisites
 
@@ -71,16 +71,16 @@ dotnet test --solution ../../Specs.Mtp.slnx
 
 ### Expected results
 
-| Test Suite | Project | Host | Results |
-|-----------|---------|------|---------|
-| Core unit specs | `tests/specs.core.UnitTests` | Specs VSTest adapter | 345 |
-| BDD API specs | `tests/specs.BDD.UnitTests` | Specs VSTest adapter | 149 |
-| VSTest adapter tests | `tests/specs.BDD.VSTestAdapter.Tests` | NUnit | 282 (8 pending fixture specs reported as Skipped) |
-| End-to-end VSTest | `tests/specs.BDD.IntegrationTests` | Specs VSTest adapter | 34 (5 pending) |
-| MTP runner tests | `tests/mtp/specs.BDD.TestingPlatform.Tests` | NUnit on MTP | 70 |
-| End-to-end MTP | `tests/mtp/specs.BDD.TestingPlatform.IntegrationTests` | Specs MTP runner | 34 (5 pending) |
+| Test Suite | Project | Host |
+|-----------|---------|------|
+| Core unit specs | `tests/specs.core.UnitTests` | Specs VSTest adapter |
+| BDD API specs | `tests/specs.BDD.UnitTests` | Specs VSTest adapter |
+| VSTest adapter tests | `tests/specs.BDD.VSTestAdapter.Tests` | NUnit |
+| End-to-end VSTest | `tests/specs.BDD.IntegrationTests` | Specs VSTest adapter |
+| MTP runner tests | `tests/mtp/specs.BDD.TestingPlatform.Tests` | NUnit on MTP |
+| End-to-end MTP | `tests/mtp/specs.BDD.TestingPlatform.IntegrationTests` | Specs MTP runner |
 
-`Specs.sln` reports 810 results (797 passed, 13 skipped); `Specs.Mtp.slnx` reports 104 (99 passed, 5 skipped). Skipped results are pending specs and are expected. See [Testing](Testing) for details.
+Both solutions should be all green, with pending specs showing as Skipped. Skipped results are expected; failures are not. See [Testing](Testing) for details.
 
 ## Packing Locally
 
@@ -94,7 +94,7 @@ Without a `v*` tag in history, MinVer produces versions like `0.0.0-alpha.0.N`. 
 
 ### Visual Studio (Recommended)
 
-1. Open `Specs.sln` from the repo root. <!-- TODO: verify the minimum Visual Studio version that supports the .NET 10 SDK and .slnx files -->
+1. Open `Specs.sln` from the repo root.
 2. Build the solution (**Build › Build Solution**).
 3. Open **Test › Test Explorer**. The self-hosted suites appear under `Namespace › Class › [Feature]`, with each spec listed as `Feature → context → spec`.
 4. Right-click any node to run or debug it. "Go to Test" lands on the `It[...]` line.
