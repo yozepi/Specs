@@ -242,6 +242,6 @@ Both integration projects run the **same source files**, so lifecycle, pending, 
 
 ## Related Pages
 
-- [Getting Started](Getting-Started) — Building the repo and running tests as part of setup
+- [Building from Source](Building-from-Source) — Building the repo and running tests as part of setup
 - [Architecture](Architecture) — The components under test
 - [Design Patterns](Design-Patterns) — Patterns that shape testability

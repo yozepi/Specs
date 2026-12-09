@@ -15,18 +15,12 @@
 </details>
 
 <details open>
-<summary><strong>Development</strong></summary>
+<summary><strong>Contributing</strong></summary>
 
-- [Getting Started](Getting-Started)
+- [Building from Source](Building-from-Source)
 - [Architecture](Architecture)
 - [Design Patterns](Design-Patterns)
 - [Testing](Testing)
-
-</details>
-
-<details open>
-<summary><strong>Operations</strong></summary>
-
 - [Deployment](Deployment)
 - [Decision Log](Decision-Log)
 

@@ -1,17 +1,16 @@
-# specs.BDD.Templates - Tests done better
-
+# specs.BDD.Templates - Jest-style describe/it testing for .NET
 
 [![NuGet](https://img.shields.io/nuget/v/specs.BDD.Templates.svg)](https://www.nuget.org/packages/specs.BDD.Templates)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
 [![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
-## templates for [Specs.BDD](https://github.com/yozepi/Specs) , an RSpec and Jest style BDD testing framework for .NET.
+`dotnet new` templates for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET.
 
 | Isn't this just better | than this? |
 |---|---|
 | ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
 
-Write `describe` / `context` / `it` specs in C# or VB. The generated project discovers and runs them as a nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, and `dotnet test`. `specs-mtp` projects also run with `dotnet run`.
+Write `describe` / `context` / `it` specs in C# or VB. In Visual Studio and VS Code, the generated project's specs nest under namespace › class › `[Feature]`, and each test's name is its full `Feature → context → spec` path. Both templates run with `dotnet test`, and `specs-mtp` projects also run with `dotnet run`.
 
 ## Which package do I need?
 
@@ -33,7 +32,7 @@ More: [Pick a Test Host](https://github.com/yozepi/Specs/wiki/Usage-Guide#pick-a
 | Template | Runner package | Use it when |
 |---|---|---|
 | `specs-vstest` | `specs.BDD.VSTest` | You want the classic `dotnet test` / Test Explorer setup |
-| `specs-mtp` | `specs.BDD.MTP` | You want the whole spec tree as nodes in your IDE, filtering by path, a console tree report, or a test project you can `dotnet run` |
+| `specs-mtp` | `specs.BDD.MTP` | You want filtering by tree path, a console tree report, or a test project you can `dotnet run` |
 
 Both come in C# (default) and VB. Your specs behave the same on both hosts, so switching later only means swapping the package.
 

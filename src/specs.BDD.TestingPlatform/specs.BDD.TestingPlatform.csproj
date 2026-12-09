@@ -6,7 +6,7 @@
     <!-- MTP's TestNode uses required members (C# 11). -->
     <LangVersion>12</LangVersion>
     <PackageId>specs.BDD.MTP</PackageId>
-    <Description>Microsoft.Testing.Platform runner for Specs.BDD: discovers and runs Specifications-based specs as a fully nested tree (namespace, class, [Feature], contexts, specs) in Visual Studio, VS Code, and dotnet test, with --treenode-filter support and optional grouped execution.</Description>
+    <Description>Microsoft.Testing.Platform runner for Specs.BDD: discovers and runs Specifications-based specs in Visual Studio, VS Code, dotnet test, and dotnet run. Test Explorer nests specs under namespace, class, and [Feature], and names each test by its Feature → context → spec path; dotnet run prints the full tree to the console. Includes --treenode-filter support and optional grouped execution.</Description>
     <PackageTags>$(PackageTags);mtp;microsoft-testing-platform;test-explorer;dotnet-test</PackageTags>
     <!-- TreeNodeFilter and IClientInfo are experimental MTP APIs. -->
     <NoWarn>$(NoWarn);TPEXP</NoWarn>

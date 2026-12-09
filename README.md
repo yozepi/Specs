@@ -1,6 +1,27 @@
 # Specs
 
-A .NET BDD testing framework. Write nested, readable specs with a full async lifecycle, and run them under VSTest (Visual Studio, `dotnet test`) or Microsoft.Testing.Platform (MTP).
+An RSpec and Jest style BDD testing framework for .NET. Write nested, readable specs in **C# or Visual Basic** with a full async lifecycle, and run them under VSTest (Visual Studio, `dotnet test`) or Microsoft.Testing.Platform (MTP).
+
+| Isn't this just better | than this? |
+|---|---|
+| ![Specs.BDD example](documents/images/VS-Test-specs-bdd.png) | ![NUnit example](documents/images/VS-Test-NUnit.png) |
+
+**Runs on .NET Core 3.0+ / .NET 5+ (the packages target .NET Standard 2.1). .NET Framework isn't supported.**
+
+## What is this?
+
+Ever written an RSpec or Jest test and wished .NET felt like that? That's Specs.
+
+With flat test methods, ten tests often share most of their setup and differ in one small detail. You end up with copy-paste or a helper method nobody can follow. Specs lets you write tests as a tree instead. You nest `Describe` and `Context` blocks and set things up once at the right level. Every `It` underneath inherits that setup.
+
+| If you know… | Then Specs is… |
+|--------------|----------------|
+| **RSpec** (Ruby), **Jasmine / Jest / Mocha** (JavaScript) | That same `describe` → `context` → `it` style, in C# and VB |
+| **NSpec** | Its closest .NET relative. Same grammar, plus first-class async, pending specs, and both of .NET's test hosts |
+| **xUnit / NUnit / MSTest** | A different shape. Instead of flat `[Test]` methods with one setup/teardown, you get nested contexts and five lifecycle hooks |
+| **SpecFlow / Reqnroll** | BDD without the Gherkin. No `.feature` files and no step-definition glue, just code you can refactor like any other code |
+
+Here's a taste:
 
 ```csharp
 public class CalculatorSpecs : Specifications
@@ -23,6 +44,7 @@ public class CalculatorSpecs : Specifications
 
 - Hierarchical `Describe` / `Context` / `It` specs inside `[Feature]` methods, with inherited setup and act
 - Lifecycle: `BeforeAll`, `BeforeEach`, `Act`, `AfterEach`, `AfterAll`; `BeforeAll`/`AfterAll` run once per context, even for partial runs
+- C# and Visual Basic, with `dotnet new` templates for both
 - First-class async on every hook
 - Pending specs (`TODO`, `xIt`, `xContext`) reported as Skipped and filterable
 - Expected-exception specs with `ShouldThrow<T>()`
@@ -44,7 +66,7 @@ Scaffold a project:
 
 ```
 dotnet new install specs.BDD.Templates
-dotnet new specs-vstest -n MyTests      # or specs-mtp
+dotnet new specs-vstest -n MyTests      # or specs-mtp; add -lang VB for Visual Basic
 ```
 
 Or add a package to an existing test project. The examples use NFluent, which must be installed separately (`dotnet add package NFluent`) and imported with `using NFluent;`:
@@ -139,8 +161,15 @@ Requires the .NET SDK pinned in [global.json](global.json).
 
 ## Documentation
 
-- [Wiki](https://github.com/yozepi/Specs/wiki): [Getting Started](https://github.com/yozepi/Specs/wiki/Getting-Started), [Usage Guide](https://github.com/yozepi/Specs/wiki/Usage-Guide), [Architecture](https://github.com/yozepi/Specs/wiki/Architecture), [Testing](https://github.com/yozepi/Specs/wiki/Testing), [Troubleshooting](https://github.com/yozepi/Specs/wiki/Troubleshooting)
-- [memory-bank/](memory-bank/projectbrief.md): project context for contributors
+Using Specs:
+
+- [Usage Guide](https://github.com/yozepi/Specs/wiki/Usage-Guide): installation, writing specs, running and filtering, settings, cheat sheet
+- [Troubleshooting](https://github.com/yozepi/Specs/wiki/Troubleshooting): specs not discovered, MTP not used, Test Explorer differences
+
+Contributing:
+
+- [Building from Source](https://github.com/yozepi/Specs/wiki/Building-from-Source): clone, build, and test the repo
+- [Architecture](https://github.com/yozepi/Specs/wiki/Architecture), [Testing](https://github.com/yozepi/Specs/wiki/Testing), and the rest of the [wiki](https://github.com/yozepi/Specs/wiki)
 
 ## License
 

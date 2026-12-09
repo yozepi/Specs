@@ -142,5 +142,5 @@ Published NuGet versions cannot be overwritten.
 ## Related Pages
 
 - [Architecture](Architecture) — Packaging view and package dependencies
-- [Getting Started](Getting-Started) — Building and packing locally
+- [Building from Source](Building-from-Source) — Building and packing locally
 - [Troubleshooting](Troubleshooting) — Consumer-side issues after installing

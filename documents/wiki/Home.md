@@ -1,4 +1,4 @@
-# Specs.BDD - Tests done better
+# Specs.BDD - Jest-style describe/it testing for .NET
 
 <!--
   PUBLISHING: .github/workflows/wiki.yml syncs documents/wiki/ to the GitHub Wiki on every push to main
@@ -20,7 +20,7 @@
 |---|---|
 | ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
 
-Write `describe` / `context` / `it` specs in C# or VB. Specs discovers and runs them as a nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, and `dotnet test`. Projects on Microsoft.Testing.Platform (`specs.BDD.MTP`) also run with `dotnet run`.
+Write `describe` / `context` / `it` specs in C# or VB. In Visual Studio and VS Code, specs nest under namespace › class › `[Feature]`, and each test's name is its full `Feature → context → spec` path. They also run with `dotnet test`. Projects on Microsoft.Testing.Platform (`specs.BDD.MTP`) also run with `dotnet run`.
 
 ## What Is This?
 
@@ -33,9 +33,9 @@ If you've used any of these, you already get the idea:
 | If you know… | Then Specs is… |
 |--------------|----------------|
 | **RSpec** (Ruby), **Jasmine / Jest / Mocha** (JavaScript) | That same `describe` → `context` → `it` style, in C# and VB |
-| **NSpec** | Its closest .NET relative. Same grammar, plus first-class async, pending specs, and both of .NET's test hosts |
+| **NSpec** | Its closest .NET relative. Same grammar, plus Test Explorer integration in Visual Studio and VS Code, support for both of .NET's test hosts, and first-class async |
 | **xUnit / NUnit / MSTest** | A different shape. Instead of flat `[Test]` methods with one setup/teardown, you get nested contexts and five lifecycle hooks |
-| **SpecFlow / Reqnroll** | BDD without the Gherkin. No `.feature` files and no step-definition glue, just code you can refactor like any other code |
+| **SpecFlow / Reqnroll** | No step-definition glue. Your specs are plain code you can refactor like any other code |
 
 Here's a taste:
 
@@ -129,7 +129,7 @@ What else comes in the box:
 
 Oh, and Specs is tested with Specs. Its own unit tests are Specs suites.
 
-Ready to try it? Head over to the [Usage Guide](Usage-Guide).
+Ready to try it? Jump to the [Quick Launch](Usage-Guide#quick-launch) in the Usage Guide.
 
 ## Using Specs
 
@@ -140,7 +140,7 @@ Ready to try it? Head over to the [Usage Guide](Usage-Guide).
 
 Want to dig into how Specs works, or help make it better? Pull requests are welcome, and these pages will get you up to speed:
 
-- [Getting Started](Getting-Started): clone, build, and test the repo
+- [Building from Source](Building-from-Source): clone, build, and test the repo
 - [Architecture](Architecture): C4 context, container, and component views
 - [Design Patterns](Design-Patterns): the patterns behind the core and runners
 - [Testing](Testing): how the framework's own test suites are organized and run
