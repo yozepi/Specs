@@ -2,7 +2,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/specs.BDD.VSTest.svg)](https://www.nuget.org/packages/specs.BDD.VSTest)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
-[![build](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=build)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
 ## The VSTest adapter for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, and `dotnet test`, with source navigation, a nested Test Explorer hierarchy, and `.runsettings` configuration.
 

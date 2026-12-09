@@ -212,11 +212,27 @@ dotnet test --filter "TestDescription~returns the sum"
 
 ---
 
+#### Symptom: A spec fails with an exception from `AfterEach`
+
+**Cause:** `AfterEach` threw. A throwing `AfterEach` fails the spec it ran after. If the spec had already failed, its original failure is kept instead.
+
+**Resolution:** Fix the cleanup code; the reported exception is the one `AfterEach` threw.
+
+---
+
+#### Symptom: A spec that passed is reported failed with `AfterAll failed: …` in the log
+
+**Cause:** The class-level (constructor) `AfterAll` threw. Its exception is reported against the last spec that passed in that class, so cleanup errors don't go unnoticed. Specs that already failed are left as they were.
+
+**Resolution:** Fix the constructor `AfterAll`; the reported exception is the original cause.
+
+---
+
 #### Symptom: An `AfterAll` failure isn't reported
 
-**Cause:** `AfterAll` failures are swallowed by design (best-effort cleanup), so they never mask real spec failures.
+**Cause:** The `AfterAll` was registered inside a `[Feature]` or context. Those are best-effort and swallowed, so they never mask real spec failures. (Only the class-level `AfterAll` is reported — see above.)
 
-**Resolution:** Log inside `AfterAll` if you need visibility, or move critical cleanup assertions into `AfterEach`.
+**Resolution:** Log inside `AfterAll` if you need visibility, move critical cleanup checks into `AfterEach`, or register the cleanup in the constructor.
 
 ---
 

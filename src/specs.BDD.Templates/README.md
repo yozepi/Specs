@@ -1,7 +1,9 @@
 # specs.BDD.Templates - Tests done better
 
+
 [![NuGet](https://img.shields.io/nuget/v/specs.BDD.Templates.svg)](https://www.nuget.org/packages/specs.BDD.Templates)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
 ## templates for [Specs.BDD](https://github.com/yozepi/Specs) , an RSpec and Jest style BDD testing framework for .NET.
 

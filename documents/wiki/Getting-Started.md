@@ -1,6 +1,6 @@
 # Getting Started
 
-> Clone, build, and test the Specs repository. This page is for **contributors** working on the framework itself.
+> Clone, build, and test the Specs repository. This page is for **contributors** working on the framework itself. Source code: [github.com/yozepi/Specs](https://github.com/yozepi/Specs).
 
 > **Want to use Specs in your own tests?** Go to the [Usage Guide](Usage-Guide) instead — it covers installing the packages, scaffolding a project, and writing specs.
 
@@ -13,6 +13,17 @@
 | 3 | IDE (optional) | See [IDE Setup](#ide-setup) | Running and debugging specs interactively | — |
 
 No other tooling is required: the framework has no database, container, network, or secret dependencies.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Deliverables | .NET Standard 2.1, C# 10 (C# 12 for the MTP runner), nullable reference types, implicit usings |
+| VSTest runner | Microsoft.TestPlatform.ObjectModel 17.8.0, System.Reflection.Metadata 6.0.0 |
+| MTP runner | Microsoft.Testing.Platform 2.5.1 + Microsoft.Testing.Platform.MSBuild 2.5.1 |
+| Test projects | net10.0; Specs itself, NUnit 3.14 (runner tests), NFluent 3.1, Moq 4.20, Autofac.Extras.Moq 7.0 |
+| Build | .NET SDK 10.0.400 (`global.json`), central package management, MinVer 8.0 (git-tag versions) |
+| CI/CD | GitHub Actions; nuget.org Trusted Publishing (OIDC) |
 
 ## Clone & Build
 
@@ -62,14 +73,14 @@ dotnet test --solution ../../Specs.Mtp.slnx
 
 | Test Suite | Project | Host | Results |
 |-----------|---------|------|---------|
-| Core unit specs | `tests/specs.core.UnitTests` | Specs VSTest adapter | 340 |
+| Core unit specs | `tests/specs.core.UnitTests` | Specs VSTest adapter | 345 |
 | BDD API specs | `tests/specs.BDD.UnitTests` | Specs VSTest adapter | 149 |
-| VSTest adapter tests | `tests/specs.BDD.VSTestAdapter.Tests` | NUnit | 277 (8 pending fixture specs reported as Skipped) |
+| VSTest adapter tests | `tests/specs.BDD.VSTestAdapter.Tests` | NUnit | 282 (8 pending fixture specs reported as Skipped) |
 | End-to-end VSTest | `tests/specs.BDD.IntegrationTests` | Specs VSTest adapter | 34 (5 pending) |
 | MTP runner tests | `tests/mtp/specs.BDD.TestingPlatform.Tests` | NUnit on MTP | 70 |
 | End-to-end MTP | `tests/mtp/specs.BDD.TestingPlatform.IntegrationTests` | Specs MTP runner | 34 (5 pending) |
 
-`Specs.sln` reports 800 results (787 passed, 13 skipped); `Specs.Mtp.slnx` reports 104 (99 passed, 5 skipped). Skipped results are pending specs and are expected. See [Testing](Testing) for details.
+`Specs.sln` reports 810 results (797 passed, 13 skipped); `Specs.Mtp.slnx` reports 104 (99 passed, 5 skipped). Skipped results are pending specs and are expected. See [Testing](Testing) for details.
 
 ## Packing Locally
 

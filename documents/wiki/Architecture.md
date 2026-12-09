@@ -173,7 +173,7 @@ flowchart TD
 |-----------|---------------|--------|
 | `ContextualTestCaseBuilder` / `IContextualTestCaseBuilder` | Fluent `AddSetupOnce`, `AddSetupEach`, `AddAct`, `AddTest`, `AddPendingTest`, `AddTestLocation`, `AddTeardownEach`, `AddTeardownOnce`, `ChildTestCase`, `Build` | [ContextualTestCaseBuilder.cs](../../src/specs.core/Framework/Processors/TestCases/ContextualTestCaseBuilder.cs) |
 | `ContextualTestCase` / `ITestCase` | Immutable node: cascaded and own once-actions, `Tests`, `PendingTests`, `TestLocations`, `ChildContexts` | [ITestCase.cs](../../src/specs.core/Framework/Processors/TestCases/ITestCase.cs) |
-| `TestCaseExecutor` | `SetupOnce` → per test (`SetupEach` → `Act` + test → `TeardownEach`) → `TeardownOnce`; honours `StopOnAssertFailure` and a `CancellationToken` | [TestCaseExecutor.cs](../../src/specs.core/Framework/Processors/TestExecutors/TestCaseExecutor.cs) |
+| `TestCaseExecutor` | `SetupOnce` → per test (`SetupEach` → `Act` + test → `TeardownEach`) → `TeardownOnce`; teardown always runs, a throwing `TeardownEach` fails the spec, and a `TeardownOnce` failure never masks an earlier one; honours `StopOnAssertFailure` and a `CancellationToken` | [TestCaseExecutor.cs](../../src/specs.core/Framework/Processors/TestExecutors/TestCaseExecutor.cs) |
 | `ActExceptionContext` | Runs `Act` + test together; an `Act` exception fails only that spec unless a `ShouldThrow<T>` verifier handles it | [ActExceptionContext.cs](../../src/specs.core/Framework/Processors/TestExecutors/ActExceptionContext.cs) |
 | `ITestContextAdapter`, `ITestProviderAdapter`, `ILoggingAdapter`, `TestContextAdapter`, `TestInstance` | Host-supplied lifecycle, selected tests, and result logging | [Adapters/](../../src/specs.core/Framework/Adapters) |
 
@@ -266,7 +266,7 @@ flowchart TD
 |-----------|---------------|
 | `SpecificationClassScanner`, `ContextMethodScanner` | Find non-abstract `Specifications` subclasses and their `[Feature]` methods; a class with none raises `InvalidSpecificationException` |
 | `SuiteTreeBuilder` | Instantiates the suite once and registers each `[Feature]` method as a named child context (description, or method name when none). Used by both discovery and execution |
-| `SuiteRunner` | Splits a selection into grouped / pending / regular items; runs the root (constructor-registered) `BeforeAll` / `AfterAll` once per class |
+| `SuiteRunner` | Splits a selection into grouped / pending / regular items; runs the root (constructor-registered) `BeforeAll` / `AfterAll` once per class. A throwing root `AfterAll` is reported as a failure on the last passing spec and logged as `AfterAll failed: …` |
 | `SelectionTreeWalker<TTest>` | Depth-first walk that fires each live node's own `BeforeAll` / `AfterAll` exactly once and delegates the per-test loop to `TestCaseExecutor` |
 | `GroupedSubtreeRunner` | Runs a whole `[Feature]` subtree and returns a `GroupedReport` (NSpec-style tree, tallies, failures) |
 | `GroupingSettings` | Resolves the effective `ReportingLevel` and marker style |
@@ -402,9 +402,9 @@ sequenceDiagram
             SW->>SW: node BeforeAll (once)
             SW->>EXE: ProcessTestCase(token)
             EXE-->>VST: results via listener
-            SW->>SW: node AfterAll (once)
+            SW->>SW: node AfterAll (once, best-effort)
         end
-        SR->>SR: root AfterAll (best-effort)
+        SR->>SR: root AfterAll (failure → last passed spec fails)
     end
 ```
 

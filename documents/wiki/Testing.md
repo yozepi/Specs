@@ -26,7 +26,7 @@ flowchart TD
 
     subgraph SELF["Self-hosted suites (Specs)"]
         direction TB
-        CUT["<b>specs.core.UnitTests</b><br/>[Container: net10.0]<br/>340 results"]:::app
+        CUT["<b>specs.core.UnitTests</b><br/>[Container: net10.0]<br/>345 results"]:::app
         BUT["<b>specs.BDD.UnitTests</b><br/>[Container: net10.0]<br/>149 results"]:::app
         AIT["<b>specs.BDD.IntegrationTests</b><br/>[Container: net10.0]<br/>34 results, 5 pending"]:::app
         TPI["<b>...TestingPlatform.IntegrationTests</b><br/>[Container: MTP app]<br/>Same 34 specs"]:::app
@@ -34,7 +34,7 @@ flowchart TD
 
     subgraph NUNIT["NUnit suites"]
         direction TB
-        AUT["<b>specs.BDD.VSTestAdapter.Tests</b><br/>[Container: NUnit + Moq]<br/>277 results"]:::external
+        AUT["<b>specs.BDD.VSTestAdapter.Tests</b><br/>[Container: NUnit + Moq]<br/>282 results"]:::external
         TPT["<b>...TestingPlatform.Tests</b><br/>[Container: NUnit on MTP]<br/>70 results"]:::external
     end
 
@@ -80,7 +80,7 @@ All test projects target `net10.0` and are non-packable via [tests/Directory.Bui
 dotnet test Specs.sln
 ```
 
-Expected: 800 results — 787 passed, 13 skipped (pending specs, by design).
+Expected: 810 results — 797 passed, 13 skipped (pending specs, by design).
 
 ### All MTP-mode suites
 

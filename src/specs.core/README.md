@@ -2,6 +2,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/specs.core.svg)](https://www.nuget.org/packages/specs.core)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
 The framework-agnostic core of [Specs](https://github.com/yozepi/Specs), an RSpec-style BDD framework for .NET. It gives you the hierarchical spec builder, the immutable test-case tree, and the `BeforeAll` / `BeforeEach` / `Act` / `AfterEach` / `AfterAll` lifecycle executor. Its adapter interfaces are public, so you can host that lifecycle in any test runner. It has no runtime dependencies.
 
