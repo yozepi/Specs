@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>10</LangVersion>
+    <!-- Assembly keeps its name: VSTest only loads adapters named *TestAdapter.dll. -->
+    <PackageId>specs.BDD.VSTest</PackageId>
+    <Description>VSTest adapter for Specs.BDD: discovers and runs Specifications-based specs in Visual Studio Test Explorer and dotnet test, with source navigation, nested Test Explorer hierarchy, --filter support, and optional grouped execution.</Description>
+    <PackageTags>$(PackageTags);vstest;testadapter;test-explorer;dotnet-test</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.TestPlatform.ObjectModel" />                                                                
+    <PackageReference Include="System.Reflection.Metadata" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\specs.core\specs.core.csproj" />
+    <ProjectReference Include="..\specs.specification\specs.BDD.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\shared\specs.BDD.Runner\**\*.cs" LinkBase="Runner" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

@@ -18,7 +18,7 @@ namespace specs.core.Framework.Processors.TestCases
 
         public void AddAction(Action action)
         {
-            actions.Add(action.OrThrowIfParameterIsNull(nameof(action)));
+            actions.Add(action.ThrowIfNull(nameof(action)));
             resetFactory = true;
         }
 
@@ -32,7 +32,7 @@ namespace specs.core.Framework.Processors.TestCases
                     {
                         return null;
                     }
-                    return new RunAllRunner(actions).RunAll;
+                    return new RunAllRunner(actions.ToArray()).RunAll;
                 });
 
                 resetFactory = false;
