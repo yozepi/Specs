@@ -1,4 +1,4 @@
-# Specs
+# Specs.BDD - Tests done better
 
 <!--
   PUBLISHING: .github/workflows/wiki.yml syncs documents/wiki/ to the GitHub Wiki on every push to main
@@ -6,18 +6,21 @@
   first page so the wiki repository exists.
 -->
 
-> `describe` / `context` / `it`-style specs for .NET, in plain C# or VB. They run right in Visual Studio, VS Code, or `dotnet test`.
+[![NuGet specs.BDD.Templates](https://img.shields.io/nuget/v/specs.BDD.Templates.svg?label=specs.BDD.Templates)](https://www.nuget.org/packages/specs.BDD.Templates)
+[![NuGet specs.BDD.VSTest](https://img.shields.io/nuget/v/specs.BDD.VSTest.svg?label=specs.BDD.VSTest)](https://www.nuget.org/packages/specs.BDD.VSTest)
+[![NuGet specs.BDD.MTP](https://img.shields.io/nuget/v/specs.BDD.MTP.svg?label=specs.BDD.MTP)](https://www.nuget.org/packages/specs.BDD.MTP)
+[![NuGet specs.core](https://img.shields.io/nuget/v/specs.core.svg?label=specs.core)](https://www.nuget.org/packages/specs.core)
 
-## Quick Links
+[![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
 
-| Resource | Link |
-|----------|------|
-| Source code | [github.com/yozepi/Specs](https://github.com/yozepi/Specs) |
-| Start writing specs | [Usage Guide](Usage-Guide) |
-| Build the repo | [Getting Started](Getting-Started) |
-| CI workflow | `.github/workflows/ci.yml` (push to `main`, pull requests) |
-| Release workflow | `.github/workflows/release.yml` (push of a `v*` tag) |
-| NuGet packages | `specs.core`, `specs.BDD.VSTest`, `specs.BDD.MTP`, `specs.BDD.Templates` (first release pending) |
+## An RSpec and Jest style BDD testing framework for .NET.
+
+| Isn't this just better | than this? |
+|---|---|
+| ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
+
+Write `describe` / `context` / `it` specs in C# or VB. Specs discovers and runs them as a nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, and `dotnet test`. Projects on Microsoft.Testing.Platform (`specs.BDD.MTP`) also run with `dotnet run`.
 
 ## What Is This?
 
@@ -36,6 +39,9 @@ If you've used any of these, you already get the idea:
 
 Here's a taste:
 
+<details open>
+  <summary><b>C# Example</b></summary>
+
 ```csharp
 using NFluent;
 using specs.BDD;
@@ -43,7 +49,14 @@ using specs.BDD.Attributes;
 
 public class CalculatorSpecs : Specifications
 {
-    int num1, num2, result;
+    int num1;
+    int num2;
+    int result;
+
+    public CalculatorSpecs()
+    {
+        BeforeEach(() => num1 = num2 = result = 0);
+    }
 
     [Feature("Addition")]
     public void describe_addition()
@@ -60,6 +73,11 @@ public class CalculatorSpecs : Specifications
 }
 ```
 
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
+
 ```vb
 Imports NFluent
 Imports specs.BDD
@@ -71,6 +89,15 @@ Public Class CalculatorSpecs
     Private num1 As Integer
     Private num2 As Integer
     Private result As Integer
+
+    Public Sub New()
+        BeforeEach(
+            Sub()
+                num1 = 0
+                num2 = 0
+                result = 0
+            End Sub)
+    End Sub
 
     <Feature("Addition")>
     Public Sub describe_addition()
@@ -90,6 +117,8 @@ Public Class CalculatorSpecs
 End Class
 ```
 
+</details>
+
 What else comes in the box:
 
 - **Pick your host.** Add `specs.BDD.VSTest` for the classic `dotnet test` / Test Explorer setup, or `specs.BDD.MTP` for Microsoft.Testing.Platform. Your specs behave the same either way.
@@ -102,80 +131,18 @@ Oh, and Specs is tested with Specs. Its own unit tests are Specs suites.
 
 Ready to try it? Head over to the [Usage Guide](Usage-Guide).
 
-## Architecture at a Glance
+## Using Specs
 
-```mermaid
----
-title: "Specs at a glance"
----
-%%{init: {'theme': 'neutral', 'flowchart': {'nodeSpacing': 30, 'rankSpacing': 45, 'wrappingWidth': 160}}}%%
-flowchart TD
-    Dev(["<b>Developer</b><br/>[Person]<br/>Writes and runs specs"]):::external
-    Host["<b>VSTest / MTP host</b><br/>[Software System: Microsoft]<br/>Discovers and runs tests"]:::external
+- [Usage Guide](Usage-Guide): quick launch, installation, writing specs, running and filtering, settings, cheat sheet
+- [Troubleshooting](Troubleshooting): specs not discovered, MTP not used, Test Explorer differences
 
-    subgraph Specs["System: Specs"]
-        direction TB
-        Runner["<b>Runner package</b><br/>[Container: VSTest or MTP]<br/>Discovery + execution"]:::app
-        BDD["<b>specs.BDD</b><br/>[Container: .NET library]<br/>Describe / Context / It API"]:::app
-        Core["<b>specs.core</b><br/>[Container: .NET library]<br/>Builder, tree, executor"]:::app
-    end
+## Contributing
 
-    Dev -->|"Runs tests [IDE / CLI]"| Host
-    Host -->|"Loads runner [VSTest / MTP API]"| Runner
-    Runner -->|"Builds suite trees"| BDD
-    BDD -->|"Records lifecycle"| Core
-    Runner -->|"Runs lifecycle"| Core
+Want to dig into how Specs works, or help make it better? Pull requests are welcome, and these pages will get you up to speed:
 
-    subgraph Legend
-        direction LR
-        L1["App-owned"]:::app
-        L2["External / Person"]:::external
-    end
-
-    Core ~~~ Legend
-
-    classDef app fill:#56B870,stroke:#3D8B50,color:#fff
-    classDef external fill:#E8A838,stroke:#B07D20,color:#fff
-```
-
-See [Architecture](Architecture) for the full C4 views.
-
-## Pages
-
-### Using Specs
-
-- [Usage Guide](Usage-Guide) — Quick launch, installation, writing specs, running and filtering, settings, cheat sheet
-- [Troubleshooting](Troubleshooting) — Specs not discovered, MTP not used, Test Explorer differences
-
-### Development
-
-- [Getting Started](Getting-Started) — Prerequisites, clone, build, and test the repo
-- [Architecture](Architecture) — C4 context, container, and component views
-- [Design Patterns](Design-Patterns) — Builder, composite, adapter, template method, and more
-- [Testing](Testing) — How the framework's own test suites are organized and run
-
-### Operations
-
-- [Deployment](Deployment) — Packaging, versioning, CI, and NuGet releases
-- [Decision Log](Decision-Log) — Architectural decisions and rationale
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Deliverables | .NET Standard 2.1, C# 10 (C# 12 for the MTP runner), nullable reference types, implicit usings |
-| VSTest runner | Microsoft.TestPlatform.ObjectModel 17.8.0, System.Reflection.Metadata 6.0.0 |
-| MTP runner | Microsoft.Testing.Platform 2.5.1 + Microsoft.Testing.Platform.MSBuild 2.5.1 |
-| Test projects | net10.0; Specs itself, NUnit 3.14 (runner tests), NFluent 3.1, Moq 4.20, Autofac.Extras.Moq 7.0 |
-| Build | .NET SDK 10.0.400 (`global.json`), central package management, MinVer 8.0 (git-tag versions) |
-| CI/CD | GitHub Actions; nuget.org Trusted Publishing (OIDC) |
-
-## Status
-
-| Metric | Value |
-|--------|-------|
-| Build | 0 warnings (Release, XML docs on) |
-| VSTest results (`Specs.sln`) | 800 — 787 passed, 13 pending (reported as Skipped by design) |
-| MTP results (`Specs.Mtp.slnx`) | 104 — 99 passed, 5 pending |
-| Package version | `0.0.0-alpha.0.N` until the first `v*` tag is pushed |
-| Last Updated | 2026-11-09 |
+- [Getting Started](Getting-Started): clone, build, and test the repo
+- [Architecture](Architecture): C4 context, container, and component views
+- [Design Patterns](Design-Patterns): the patterns behind the core and runners
+- [Testing](Testing): how the framework's own test suites are organized and run
+- [Deployment](Deployment): packaging, versioning, CI, and NuGet releases
+- [Decision Log](Decision-Log): architectural decisions and rationale

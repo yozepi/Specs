@@ -50,7 +50,7 @@ flowchart TD
 
 | Pipeline | Trigger | Purpose |
 |----------|---------|---------|
-| [.github/workflows/ci.yml](../../.github/workflows/ci.yml) | Push to `main`, any pull request | Restore → build (Release) → test `Specs.sln` → test `Specs.Mtp.slnx` (from `tests/mtp`) → pack → smoke-test templates → upload `packages` artifact |
+| [.github/workflows/ci.yml](../../.github/workflows/ci.yml) | Push to `main`, any pull request — skipped when only docs change (`**/*.md`, `documents/**`, `memory-bank/**`, `LICENSE`, `.github/skills/**`) | Restore → build (Release) → test `Specs.sln` → test `Specs.Mtp.slnx` (from `tests/mtp`) → pack → smoke-test templates → upload `packages` artifact |
 | [.github/workflows/release.yml](../../.github/workflows/release.yml) | Push of a `v*` tag | Same build / test / pack / smoke test, then NuGet login (OIDC) → push all `.nupkg` (+ `.snupkg`) to nuget.org with `--skip-duplicate` → create a GitHub Release (`--prerelease` when the tag contains `-`) |
 | [.github/workflows/wiki.yml](../../.github/workflows/wiki.yml) | Push to `main` touching `documents/wiki/**`, or manual dispatch | Mirror `documents/wiki/` (minus `wiki-preferences.md`) into the GitHub Wiki, rewriting repo-relative source links to `github.com/.../blob/main/...` |
 
@@ -90,13 +90,13 @@ Versions come from git tags via [MinVer](https://github.com/adamralph/minver) (t
 | Commit tagged `v1.2.0` | `1.2.0` |
 | Commit tagged `v1.3.0-beta.1` | `1.3.0-beta.1` (GitHub Release marked prerelease) |
 | N commits after `v1.2.0` | `1.2.1-alpha.0.N` |
-| No `v*` tag reachable (current state) | `0.0.0-alpha.0.N` |
+| No `v*` tag reachable (e.g. a shallow clone) | `0.0.0-alpha.0.N` |
 
 `specs.BDD.Templates` stamps its own version into each `template.json` at pack time (`StampTemplateVersion` target), so a template defaults to runner packages from the same release.
 
 ## Releasing
 
-### One-time setup (not yet done)
+### One-time setup
 
 | Requirement | Where |
 |-------------|-------|

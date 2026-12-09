@@ -2,6 +2,8 @@
 
 ## Current Focus
 
+**📌 UPDATED — Consumer documentation refresh (4 unstaged files)** — the Templates, MTP, and VSTest package READMEs now use template-first onboarding, screenshot comparisons, C# / VB examples, host-specific filtering and configuration guidance, absolute raw-GitHub image URLs, and corrected terminology. `src/specs.specification/specs.BDD.csproj` is also unstaged: it now removes the explicit `IsPackable=false` and per-project `PackageTags`, so the authoring package inherits the shared tags and is no longer explicitly excluded from packing. This remains documentation/packaging metadata only; no runtime code or test-count change. See [techContext.md](techContext.md#-new--package-readmes) for package README wiring and [progress.md](progress.md#-new--consumer-documentation-refresh-nov-2026) for the update history.
+
 **📌 NEW — `dotnet new` templates package (staged, 25 files)** — a fifth packable project, `src/specs.BDD.Templates/` (`PackageId` `specs.BDD.Templates`, `PackageType=Template`), ships four project templates: `specs-vstest` and `specs-mtp`, each in C# and VB (paired by `groupIdentity`, chosen with `-lang`). Each scaffolds a `net10.0` project with NFluent and one `CalculatorSpecs` suite. `specs-vstest` references `specs.BDD.VSTest` + `Microsoft.NET.Test.Sdk`, and `specs-mtp` references `specs.BDD.MTP` as an `Exe` that runs with `dotnet run`. The package is content-only (no assembly, dependencies, or symbols). Its `StampTemplateVersion` target runs after MinVer and replaces `@@SPECS_VERSION@@` in each `template.json` with the package version, so the `specsVersion` parameter defaults to the matching Specs release. CI and release now smoke-test the packed templates: they install the `.nupkg` from `artifacts/`, scaffold both C# flavours against the just-packed packages, and run them. `Specs.sln` gains a `src` solution folder holding the templates project (9 projects). `specs.BDD.IntegrationTests.csproj` now excludes `TestResults\**` from `Compile` / `EmbeddedResource` / `None`. No runtime code or test-count change. See `systemPatterns.md` section "Project Templates (`dotnet new`)" and decision #46, and `techContext.md` "Project Templates".
 
 **📌 NEW — Runner NuGet package IDs renamed (committed `2738675`, 10 files)** — the runner packages now publish as `specs.BDD.VSTest` (assembly still `specs.BDD.VSTestAdapter`, because VSTest only loads `*TestAdapter.dll`) and `specs.BDD.MTP` (assembly still `specs.BDD.TestingPlatform`) via explicit `PackageId`. `build/specs.BDD.TestingPlatform.props` became `build/specs.BDD.MTP.props`, since NuGet auto-imports only `build/<PackageId>.props`; the MTP integration project's import follows. `ci.yml` / `release.yml` now name `Specs.sln` explicitly (two root solutions made bare `restore` / `build` / `test` / `pack` ambiguous), and the MTP step passes `../../Specs.Mtp.slnx` from `tests/mtp`. The README gained an Installation section (which package per test host, the `global.json` MTP runner setting for .NET 10), and the `specs.core` / `specs.BDD` descriptions point users to a runner package. `Specs.sln` also had incidental Visual Studio rewrites (TestingPlatform project GUID, `VisualStudioVersion`). No code or test-count change. See `techContext.md` "Packaging & Release" and `systemPatterns.md` decision #45. Elsewhere in this memory bank, `build/specs.BDD.TestingPlatform.props` is now `build/specs.BDD.MTP.props`.
@@ -70,6 +72,15 @@ Alongside these: Test Explorer renders a real tree (RFC-0033 `TestCase.Hierarchy
 | Documentation | Core files refreshed October 2026; memory bank consolidated to 6 core files + 4 supplementary references (`architecture.md`, `core-components.md`, `test-patterns.md`, `glossary.md`) |
 
 ## Recent Architectural Changes
+
+### 📌 UPDATED — Package README presentation (4 unstaged files)
+
+| Area | File(s) | What changed |
+|------|---------|--------------|
+| Templates README | `src/specs.BDD.Templates/README.md` | Template-first package selection, absolute screenshot links, C# / VB quick-start examples, separate MTP (`testconfig.json`) and VSTest (`.runsettings`) configuration, and the `--specsVersion` / `-n` / `-lang` option table |
+| MTP README | `src/specs.BDD.TestingPlatform/README.md` | Host-specific MTP description and configuration (`testconfig.json` / `SpecsBDD__*`), absolute screenshot links, hierarchy/filter/grouping guidance, and corrected "switch" / "hierarchical" / "actual tests" wording |
+| VSTest README | `src/specs.BDD.VSTestAdapter/README.md` | Host-specific VSTest description and `.runsettings` guidance, absolute screenshot links, the `dotnet test --filter` property table, and the four-level `ReportingLevel` walkthrough |
+| Authoring project | `src/specs.specification/specs.BDD.csproj` | Removed explicit `IsPackable=false` and project-specific `PackageTags`; the project now inherits shared package tags and is not explicitly excluded from packing |
 
 ### 📌 NEW — `dotnet new` templates (25 files, +429 / −2)
 
@@ -145,7 +156,7 @@ Open items noticed during the update:
 
 - ✅ RESOLVED — `build/specs.BDD.MTP.props` was gitignored by `src/.gitignore` (now deleted).
 - `src/specs.BDD.VSTestAdapter/Execution/TestInvoker.cs` section-divider comments contain mis-encoded box-drawing characters (`â”€â”€…`) after the edit.
-- `README.md` still lists the removed legacy `Specs` project and "net8.0 (tests)".
+- 📌 RESOLVED — the root [README](../README.md) no longer lists the removed legacy `Specs` project or obsolete `net8.0` test targets (commit `a0f8fc4`).
 
 ### 📌 NEW — Central build configuration + release pipeline (17 files)
 
@@ -413,20 +424,21 @@ Removed as redundant or superseded:
 ### Immediate
 
 - 📌 NEW — Before the first release: add the `NUGET_USER` repository secret and a nuget.org Trusted Publishing policy for `release.yml`. Optionally add reviewers to the `nuget` environment. Then push the first `v*` tag.
-- 📌 UPDATED — `PackageId` is now set for the two runner packages. Still to add: `Description` / `PackageTags` (and ideally a `PackageReadmeFile`) on each deliverable `.csproj`.
+- 📌 UPDATED — Package README corrections are reflected in the unstaged package documentation. Verify the NuGet package pages after the next pack/release, and confirm whether `specs.BDD` should ship a package README now that `IsPackable=false` was removed.
+- 📌 UPDATED — Package metadata: every packable `.csproj` now sets `Description`; shared `PackageTags` come from `Directory.Build.props`. `specs.core`, both runners, and templates set `PackageReadmeFile=README.md`; `specs.BDD` now needs its intended README / `PackageReadmeFile` decision resolved.
 - 📌 NEW — Remove the redundant per-project `Nullable` / `ImplicitUsings` / `IsPackable` now that the `Directory.Build.props` files set them.
 - 📌 NEW — Document the release process (tag → publish) in the root `README.md`.
 - Consider an integration-level `--filter` check (e.g. `ContextPath` / `TestDescription` / `IsPending` filters through the real VSTest pipeline).
 - Fold the remaining overlap between `architecture.md` / `core-components.md` and `systemPatterns.md`, which still describe the same material from two angles.
 - Refresh `glossary.md` / `test-patterns.md` with the 📌 test-structure vocabulary (`ReportingLevel`, `Level =`, `[ReportingLevel]`, `ShowSourceLocations`, `ColorOutput`, `[grouped]` FQN suffix), the pending vocabulary (`TODO`, `xIt`, `xContext`, `IsPending`), 📌 `ShouldThrow<T>` / `ActExceptionContext`, and a class-level `BeforeAll` example.
-- Update the root `README.md` / user docs for the breaking attribute renames (`[Feature]`, 📌 `ReportingLevel`); 📌 it still lists the removed `Specs` legacy project and `net8.0` tests.
+- 📌 UPDATED — the root [README](../README.md) is now consumer-facing and its stale project / framework references are removed. Remaining package-README corrections are listed above.
 - 📌 Rename the stale `SpecReporting` / `TestStructureExtractor` / `PathSeparator` references in the supplementary references (`architecture.md`, `core-components.md`), and retire the remaining nspec-syntax entries in `glossary.md` ("NSpec Integration", `should_be`, Tags).
 
 ### Short term
 
 - Extend `IntegrationTests` to cover the once-per-node contract explicitly (partial selection, failing `BeforeAll`, cancellation mid-run). 📌 `CalculatorSpecs` is now individually reported; class-level `[ReportingLevel(Feature)]` no longer has integration coverage and should get a dedicated suite.
 - Decide whether grouped results should expose a per-`It` count to VSTest (currently one grouped context = one test in the totals).
-- Document a `dotnet new` template once one exists.
+- 📌 UPDATED — template installation and usage are documented; restore the removed template-option guidance in the package README (see Immediate).
 
 ### Long term
 

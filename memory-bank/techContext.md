@@ -256,6 +256,25 @@ One-time repo setup required before the first release:
 - Optional `nuget` GitHub environment with required reviewers as a manual approval gate (the job already targets `environment: nuget`).
 - Workflow permissions: `contents: write` (GitHub Release) and `id-token: write` (OIDC), both declared in `release.yml`.
 
+## 📌 NEW — Package READMEs
+
+Consumer-facing package documentation is separate from this contributor memory bank. The root [README](../README.md) provides an introduction and links to the [GitHub wiki](https://github.com/yozepi/Specs/wiki) for deeper usage documentation.
+
+| Project | Package README |
+|---------|----------------|
+| `specs.core` | [README](../src/specs.core/README.md) |
+| `specs.BDD.VSTestAdapter` (`specs.BDD.VSTest`) | [README](../src/specs.BDD.VSTestAdapter/README.md) |
+| `specs.BDD.TestingPlatform` (`specs.BDD.MTP`) | [README](../src/specs.BDD.TestingPlatform/README.md) |
+| `specs.BDD.Templates` | [README](../src/specs.BDD.Templates/README.md) |
+
+Each of these projects declares `PackageReadmeFile=README.md` and packs that file at the NuGet package root. `specs.BDD` has package metadata but no package README. `Directory.Build.props` validates that packable projects provide `Description` and `PackageTags`.
+
+The unstaged package READMEs use publicly accessible `raw.githubusercontent.com` image URLs rather than relative package-local paths. Host-specific instructions remain distinct: VSTest uses `--filter` and `.runsettings`; MTP uses `--treenode-filter` and `[appname].testconfig.json` / `SpecsBDD__*`; templates document both and retain the `--specsVersion`, `-n`, and `-lang` options.
+
+`src/specs.specification/specs.BDD.csproj` is now unstaged for a packaging-metadata change: the explicit `IsPackable=false` and project-specific `PackageTags` entries were removed. The project therefore inherits shared tags from `Directory.Build.props` and is no longer explicitly excluded from packing. It does not yet declare a package README or `README.md`; add or intentionally withhold those as part of the standalone-package decision.
+
+> **📌 See**: [activeContext.md](activeContext.md#immediate) for the current README corrections.
+
 ## 📌 NEW — Project Templates
 
 `specs.BDD.Templates` packs four `dotnet new` templates into `content/templates/`. Pack flow and rationale: `systemPatterns.md` section "Project Templates (`dotnet new`)" (decision #46).

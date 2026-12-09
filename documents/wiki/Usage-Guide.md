@@ -29,6 +29,9 @@ dotnet test
 
 You'll get a project with one suite already in it:
 
+<details open>
+  <summary><b>C# Example</b></summary>
+
 ```csharp
 using NFluent;
 using specs.BDD;
@@ -61,6 +64,11 @@ public class CalculatorSpecs : Specifications
     }
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 Imports NFluent
@@ -101,6 +109,8 @@ Public Class CalculatorSpecs
 End Class
 ```
 
+</details>
+
 And `dotnet test` should say something like (abridged):
 
 ```text
@@ -109,9 +119,24 @@ Passed!  - Failed: 0, Passed: 1, Skipped: 0, Total: 1 - MyApp.Specs.dll (net10.0
 
 That's it — you're writing specs. Read on for the other way to host them, or skip to [Core Concepts](#core-concepts) to see what just happened.
 
+Not using a template? See [Which Package Do I Need?](#which-package-do-i-need) to pick the right package.
+
 ---
 
 ## Installation
+
+### Which Package Do I Need?
+
+Specs ships as a handful of packages, but you'll only reference one of them:
+
+| Package | Use it when |
+|---|---|
+| [`specs.BDD.Templates`](https://www.nuget.org/packages/specs.BDD.Templates) | You want a fully configured, ready-to-run Specs.BDD project without manual setup. Run `dotnet new specs-mtp` or `dotnet new specs-vstest`, or select a Specs template in Visual Studio's **Add New Project** dialog. Each template includes the corresponding runner package and test project configuration |
+| [`specs.BDD.MTP`](https://www.nuget.org/packages/specs.BDD.MTP) | You're setting up a project manually instead of using a template, and want to use the [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) |
+| [`specs.BDD.VSTest`](https://www.nuget.org/packages/specs.BDD.VSTest) | You're setting up a project manually instead of using a template, and want to use the classic VSTest setup |
+| [`specs.core`](https://www.nuget.org/packages/specs.core) | You're building your own runner or host and want the same lifecycle semantics as the built-in runners |
+
+The `specs-mtp` and `specs-vstest` templates already reference the corresponding runner package; you don't need to add it separately.
 
 ### Pick a Test Host
 
@@ -147,6 +172,9 @@ dotnet add package NFluent          # optional — bring whatever assertion libr
 
 Your project file ends up looking like the template's:
 
+<details open>
+  <summary><b>C# Project</b></summary>
+
 ```xml
 <!-- MyApp.Specs.csproj -->
 <Project Sdk="Microsoft.NET.Sdk">
@@ -164,6 +192,11 @@ Your project file ends up looking like the template's:
 </Project>
 ```
 
+</details>
+
+<details>
+  <summary><b>Visual Basic Project</b></summary>
+
 ```xml
 <!-- MyApp.Specs.vbproj -->
 <Project Sdk="Microsoft.NET.Sdk">
@@ -180,6 +213,8 @@ Your project file ends up looking like the template's:
   </ItemGroup>
 </Project>
 ```
+
+</details>
 
 For MTP it's even shorter — just the runner:
 
@@ -281,6 +316,9 @@ A few house rules so your specs actually show up:
 
 All the examples below test this tiny calculator:
 
+<details open>
+  <summary><b>C# Example</b></summary>
+
 ```csharp
 public class Calculator
 {
@@ -295,6 +333,11 @@ public class Calculator
     }
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 Public Class Calculator
@@ -317,9 +360,14 @@ Public Class Calculator
 End Class
 ```
 
+</details>
+
 ### Act and It
 
 `Act` is the thing you're testing. Each `It` checks one thing about what happened. Here's the nice part: `Act` runs fresh before *every* `It`, so specs never trip over each other's results.
+
+<details open>
+  <summary><b>C# Example</b></summary>
 
 ```csharp
 using NFluent;
@@ -344,6 +392,11 @@ public class CalculatorSpecs : Specifications
     }
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 Imports NFluent
@@ -375,11 +428,16 @@ Public Class CalculatorSpecs
 End Class
 ```
 
+</details>
+
 The rule is simple: if the spec's body finishes, it passes. If it throws, it fails.
 
 ### Nested Scenarios
 
 `Describe` and `Context` do the same thing — pick whichever reads better out loud. Hooks in an outer block apply to everything inside it, and inner blocks can add their own on top.
+
+<details open>
+  <summary><b>C# Example</b></summary>
 
 ```csharp
 [Feature("Multiplication")]
@@ -412,6 +470,11 @@ public void describe_multiplication()
     };
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 <Feature("Multiplication")>
@@ -456,6 +519,8 @@ Public Sub describe_multiplication()
 End Sub
 ```
 
+</details>
+
 Notice the two `"returns the correct product"` specs? That's fine — they live in different contexts. One thing to avoid: the character sequence `" → "` in your descriptions. Specs uses it to join context names.
 
 ### Lifecycle Hooks
@@ -471,6 +536,9 @@ Five hooks, and they do what they say:
 | `AfterAll` | Once per context, after its last spec | Inside → out |
 
 Hooks you register in the **constructor** belong to the whole class. A constructor `BeforeAll` / `AfterAll` runs once per class; a constructor `BeforeEach` / `Act` / `AfterEach` wraps every spec in every `[Feature]`.
+
+<details open>
+  <summary><b>C# Example</b></summary>
 
 ```csharp
 public class CalculatorSpecs : Specifications
@@ -503,6 +571,11 @@ public class CalculatorSpecs : Specifications
     }
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 Public Class CalculatorSpecs
@@ -539,6 +612,8 @@ Public Class CalculatorSpecs
     End Sub
 End Class
 ```
+
+</details>
 
 Here's the full running order for one spec sitting inside a nested context:
 
@@ -579,12 +654,17 @@ sequenceDiagram
 **When things go wrong:**
 
 - A spec (or its `Act`) blows up → only that spec fails. `AfterEach` still runs, and the rest carry on.
+- An `AfterEach` blows up → the spec it just cleaned up after fails. If that spec had already failed, you keep the original failure.
 - A `BeforeAll` blows up → every spec under that context fails with that exception, and that context's `AfterAll` is skipped. Sibling contexts still run.
-- An `AfterAll` blows up → it's quietly ignored, so cleanup trouble never hides real failures.
+- A class-level (constructor) `AfterAll` blows up → the last spec that passed in that class is flipped to failed, and you'll see `AfterAll failed: …` in the log. Specs that already failed stay as they were.
+- An `AfterAll` inside a `[Feature]` or context blows up → it's quietly ignored, so cleanup trouble never hides real failures.
 
 ### Async Specs
 
 Async just works. Every hook takes an async lambda, and `ItAsync` gives you an async spec. (`AsyncDataService` below is a stand-in for your own async code.)
+
+<details open>
+  <summary><b>C# Example</b></summary>
 
 ```csharp
 [Feature("Async fetch")]
@@ -625,6 +705,11 @@ public void describe_async_lifecycle()
     It["was initialized asynchronously"] = () => Check.That(initialized).IsTrue();
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 <Feature("Async fetch")>
@@ -667,6 +752,8 @@ Public Sub describe_async_lifecycle()
 End Sub
 ```
 
+</details>
+
 > **VB heads-up:** use multi-line `Async Function() … End Function` for async hooks, not `Async Sub()`. An `Async Sub` lambda is fire-and-forget, so Specs can't wait for it to finish.
 
 One gotcha: Specs waits for async work synchronously, so if the code you're testing captures a synchronization context, add `ConfigureAwait(false)` there to dodge deadlocks.
@@ -675,36 +762,40 @@ One gotcha: Specs waits for async work synchronously, so if the code you're test
 
 Testing that something throws? Skip the `try/catch` dance. Point `It` at `ShouldThrow`, and it checks whatever `Act` threw. Base types count too, so `ArithmeticException` would also catch a `DivideByZeroException`.
 
+<details open>
+  <summary><b>C# Example</b></summary>
+
 ```csharp
 [Feature("Division")]
 public void describe_division()
 {
-    Act(() => { result = calculator.Divide(num1, num2); });
-
     Context["when dividing evenly"] = () =>
     {
         BeforeEach(() => { num1 = 10; num2 = 2; });
+        Act(() => { result = calculator.Divide(num1, num2); });
 
         It["returns the correct quotient"] = () => Check.That(result).IsEqualTo(5);
     };
 
     Context["when dividing by zero"] = () =>
     {
-        It["throws DivideByZeroException"] = ShouldThrow<DivideByZeroException>();
+        Act(() => calculator.Divide(1, 0));
 
-        It["exception message mentions zero"] = ShouldThrow<DivideByZeroException>(ex =>
-        {
-            Check.That(ex.Message.ToLowerInvariant()).Contains("zero");
-        });
+        It["throws"] = ShouldThrow<DivideByZeroException>();
+        It["explains why"] = ShouldThrow<DivideByZeroException>(ex =>
+            Check.That(ex.Message.ToLowerInvariant()).Contains("zero"));
     };
 }
 ```
 
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
+
 ```vb
 <Feature("Division")>
 Public Sub describe_division()
-    Act(Sub() result = calculator.Divide(num1, num2))
-
     Context("when dividing evenly") =
         Sub()
             BeforeEach(
@@ -712,19 +803,23 @@ Public Sub describe_division()
                     num1 = 10
                     num2 = 2
                 End Sub)
+            Act(Sub() result = calculator.Divide(num1, num2))
 
             It("returns the correct quotient") = Sub() Check.That(result).IsEqualTo(5)
         End Sub
 
     Context("when dividing by zero") =
         Sub()
-            It("throws DivideByZeroException") = ShouldThrow(Of DivideByZeroException)()
+            Act(Sub() calculator.Divide(1, 0))
 
-            It("exception message mentions zero") = ShouldThrow(Of DivideByZeroException)(
+            It("throws") = ShouldThrow(Of DivideByZeroException)()
+            It("explains why") = ShouldThrow(Of DivideByZeroException)(
                 Sub(ex) Check.That(ex.Message.ToLowerInvariant()).Contains("zero"))
         End Sub
 End Sub
 ```
+
+</details>
 
 What to expect:
 
@@ -740,6 +835,9 @@ What to expect:
 
 Got specs you haven't written yet, or one you want to park for a bit? Don't comment it out — mark it pending. It still shows up in your test list; it just doesn't run.
 
+<details open>
+  <summary><b>C# Example</b></summary>
+
 ```csharp
 public class PendingSpecs : Specifications
 {
@@ -748,11 +846,11 @@ public class PendingSpecs : Specifications
     {
         It["runs a regular spec"] = () => { };
 
-        It["reports a TODO spec as skipped"] = TODO;
+        It["is not written yet"] = TODO;
+        ItAsync["is not written yet either"] = TODOAsync;
 
-        ItAsync["reports a TODOAsync spec as skipped"] = TODOAsync;
-
-        xIt["never runs an excluded spec"] = () => throw new Exception("pending body must not run");
+        xIt["is excluded for now"] = () => { /* never run */ };
+        xContext["a pending scenario"] = () => { /* every spec inside is pending */ };
 
         xContext["a pending context"] = () =>
         {
@@ -764,6 +862,11 @@ public class PendingSpecs : Specifications
 }
 ```
 
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
+
 ```vb
 Public Class PendingSpecs
     Inherits Specifications
@@ -773,11 +876,15 @@ Public Class PendingSpecs
         It("runs a regular spec") = Sub()
                                     End Sub
 
-        It("reports a TODO spec as skipped") = TODO
+        It("is not written yet") = TODO
+        ItAsync("is not written yet either") = TODOAsync
 
-        ItAsync("reports a TODOAsync spec as skipped") = TODOAsync
-
-        xIt("never runs an excluded spec") = Sub() Throw New Exception("pending body must not run")
+        xIt("is excluded for now") = Sub()
+                                         ' never run
+                                     End Sub
+        xContext("a pending scenario") = Sub()
+                                             ' every spec inside is pending
+                                         End Sub
 
         xContext("a pending context") =
             Sub()
@@ -788,6 +895,8 @@ Public Class PendingSpecs
     End Sub
 End Class
 ```
+
+</details>
 
 | Write this | When you mean |
 |------------|---------------|
@@ -808,12 +917,20 @@ How pending specs show up:
 
 Specs doesn't come with its own assertion library, and that's on purpose. A spec fails when its body throws — *any* exception — so bring whichever library you like. The templates use [NFluent](https://www.nuget.org/packages/NFluent):
 
+<details open>
+  <summary><b>C# Example</b></summary>
+
 ```csharp
 It["returns the net value"] = () => Check.That(result).IsEqualTo(7);
 
 It["throws when dividing by zero"] = () =>
     Check.ThatCode(() => calculator.Divide(1, 0)).Throws<DivideByZeroException>();
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 It("returns the net value") = Sub() Check.That(result).IsEqualTo(7)
@@ -822,7 +939,12 @@ It("throws when dividing by zero") =
     Sub() Check.ThatCode(Function() calculator.Divide(1, 0)).Throws(Of DivideByZeroException)()
 ```
 
+</details>
+
 Rather keep it bare-bones? Plain old exceptions work just as well:
+
+<details open>
+  <summary><b>C# Example</b></summary>
 
 ```csharp
 It["returns an empty string"] = () =>
@@ -832,6 +954,11 @@ It["returns an empty string"] = () =>
 };
 ```
 
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
+
 ```vb
 It("returns an empty string") =
     Sub()
@@ -840,6 +967,8 @@ It("returns an empty string") =
         End If
     End Sub
 ```
+
+</details>
 
 ---
 
@@ -912,6 +1041,9 @@ Classes outside any namespace use `global` for that segment, and nested classes 
 
 By default, every spec is its own test result. That's usually what you want — but in a big suite with hundreds of tiny specs, your test list can get noisy. Flip a `[Feature]` to `ReportingLevel.Feature` and the whole thing shows up as **one** result, with a neat tree in its output.
 
+<details open>
+  <summary><b>C# Example</b></summary>
+
 ```csharp
 [assembly: ReportingLevel(ReportingLevel.Feature)]      // the whole assembly
 
@@ -922,6 +1054,11 @@ public class CalculatorSpecs : Specifications
     public void describe_subtraction() { /* ... */ }
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 <Assembly: ReportingLevel(ReportingLevel.Feature)>      ' the whole assembly
@@ -936,6 +1073,8 @@ Public Class CalculatorSpecs
     End Sub
 End Class
 ```
+
+</details>
 
 The most specific setting wins: `[Feature(Level = ...)]` → class `[ReportingLevel]` → assembly `[ReportingLevel]` → [runner settings](#runner-settings) → the default (`Test`). So `Level = ReportingLevel.Test` on one `[Feature]` opts it back out of a grouped class or assembly.
 

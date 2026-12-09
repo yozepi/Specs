@@ -1,20 +1,27 @@
-# specs.BDD.MTP
+# specs.BDD.MTP - Tests done better
 
 [![NuGet](https://img.shields.io/nuget/v/specs.BDD.MTP.svg)](https://www.nuget.org/packages/specs.BDD.MTP)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yozepi/Specs/blob/main/LICENSE)
+[![Release](https://img.shields.io/github/actions/workflow/status/yozepi/Specs/release.yml?label=release)](https://github.com/yozepi/Specs/actions/workflows/release.yml)
 
-The [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) runner for [Specs](https://github.com/yozepi/Specs), an RSpec-style BDD framework for .NET. Write `describe` / `context` / `it` specs in C# or VB. This package discovers and runs them as a fully nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, `dotnet test`, and `dotnet run`, and supports `--treenode-filter`.
+## The [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) runner for [Specs.BDD](https://github.com/yozepi/Specs), an RSpec and Jest style BDD testing framework for .NET. This package discovers and runs `Specifications` tests in Visual Studio Test Explorer, VS Code, dotnet run, and `dotnet test` (configuration required), with source navigation, a nested Test Explorer hierarchy, and `testconfig.json` / environment-variable configuration.
+
+| Isn't this just better | than this? |
+|---|---|
+| ![Specs.BDD example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd.png) | ![NUnit example](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-NUnit.png) |
+
+Write `describe` / `context` / `it` specs in C# or VB. This package discovers and runs them as a fully nested tree (namespace › class › `[Feature]` › contexts › specs) in Visual Studio, VS Code, `dotnet test`, and `dotnet run`.
 
 ## Which package do I need?
 
-Reference **one** runner package per test project. Each one brings the `Specifications` authoring API and `specs.core` along with it.
-
 | Package | Use it when |
 |---|---|
-| `specs.BDD.MTP` | You want the whole spec tree as nodes in your IDE, filtering by path, a console tree report, or a test project you can `dotnet run` |
-| `specs.BDD.VSTest` | You want the classic VSTest setup, or you rely on `--filter` and `.runsettings` |
-| `specs.BDD.Templates` | You want `dotnet new specs-mtp` / `specs-vstest` project templates |
-| `specs.core` | You're building your own runner or host and want the same lifecycle semantics as the built-in runners |
+| [`specs.BDD.Templates`](https://www.nuget.org/packages/specs.BDD.Templates) | You want a fully configured, ready-to-run Specs.BDD project without manual setup. Run `dotnet new specs-mtp` or `dotnet new specs-vstest`, or select a Specs template in Visual Studio's **Add New Project** dialog. Each template includes the corresponding runner package and test project configuration |
+| [`specs.BDD.MTP`](https://www.nuget.org/packages/specs.BDD.MTP)&nbsp;(this&nbsp;one) | You're setting up a project manually instead of using a template, and want to use the [Microsoft.Testing.Platform](https://learn.microsoft.com/dotnet/core/testing/microsoft-testing-platform-intro) (MTP) |
+| [`specs.BDD.VSTest`](https://www.nuget.org/packages/specs.BDD.VSTest) | You're setting up a project manually instead of using a template, and want to use the classic VSTest setup. |
+| [`specs.core`](https://www.nuget.org/packages/specs.core) | You're building your own runner or host and want the same lifecycle semantics as the built-in runners |
+
+The `specs-mtp` and `specs-vstest` templates already reference the corresponding runner package; you don't need to add it separately.
 
 Your specs behave the same on both hosts, so switching later only means swapping the package.
 
@@ -25,7 +32,7 @@ More: [Pick a Test Host](https://github.com/yozepi/Specs/wiki/Usage-Guide#pick-a
 Start from a template:
 
 ```shell
-dotnet new install specs.BDD.Templates
+dotnet new install specs.BDD.Templates           # This only needs to be done once.
 dotnet new specs-mtp -n MyApp.Specs              # add -lang VB for Visual Basic
 ```
 
@@ -51,6 +58,12 @@ If you want `dotnet test` to use MTP on the .NET 10 SDK, add this to the `global
 More: [From the Command Line](https://github.com/yozepi/Specs/wiki/Usage-Guide#from-the-command-line)
 
 ## Quick Start
+
+Here is an example of a specifications test (included when you use a template):
+
+
+<details open>
+  <summary><b>C# Example</b></summary>
 
 ```csharp
 using NFluent;
@@ -84,6 +97,11 @@ public class CalculatorSpecs : Specifications
     }
 }
 ```
+
+</details>
+
+<details>
+  <summary><b>Visual Basic Example</b></summary>
 
 ```vb
 Imports NFluent
@@ -124,9 +142,8 @@ Public Class CalculatorSpecs
 End Class
 ```
 
-```shell
-dotnet run          # or dotnet test, with the global.json runner setting
-```
+</details>
+
 
 Every suite needs at least one `[Feature]` method, or Specs won't discover it.
 
@@ -146,7 +163,7 @@ In VS Code (with C# Dev Kit), specs sit under their class with the full `describ
 
 More: [In Visual Studio](https://github.com/yozepi/Specs/wiki/Usage-Guide#in-visual-studio) · [In VS Code](https://github.com/yozepi/Specs/wiki/Usage-Guide#in-vs-code)
 
-### Filter by tree path
+### Filter by tree path - Available in MTP only!
 
 Every spec has a path: `/<assembly>/<namespace>/<class>/<Feature>/<context>/…/<spec>`. Use `*` for one level and `**` for any depth.
 
@@ -162,23 +179,49 @@ More: [Filtering on MTP](https://github.com/yozepi/Specs/wiki/Usage-Guide#filter
 
 ### Group a feature into one result
 
-Set a `[Feature]`, class, or assembly to `ReportingLevel.Feature` to report it as a single result with an indented pass/fail tree in its output.
+You can switch between two reporting styles: **test-level reporting** (default) or **feature-level reporting**. Feature-level reporting rolls every test in a `[Feature]` into one test result. Actual tests and contexts are listed in the result's `Test Details Summary`.
 
-```csharp
-[Feature("Subtraction (grouped)", Level = ReportingLevel.Feature)]
-public void describe_subtraction() { /* ... */ }
+<figure>
+    <figcaption>An example of feature level reporting</figcaption>
+
+![Feature level reporting](https://raw.githubusercontent.com/yozepi/Specs/main/documents/images/VS-Test-specs-bdd-summary.png)
+
+</figure>
+
+The reporting level can be set at multiple hierarchical locations, with each one overriding the higher levels.
+- Via configuration (see [Configuration](#configuration))
+```json
+{
+  "SpecsBDD": {
+    "ReportingLevel": "Feature"
+  }
+}
 ```
 
-```vb
-<Feature("Subtraction (grouped)", Level:=ReportingLevel.Feature)>
-Public Sub describe_subtraction()
-    ' ...
-End Sub
+- Via an assembly-level `[ReportingLevelAttribute]`
+  (overrides configuration)
+```csharp
+[assembly:ReportingLevel(ReportingLevel.Feature)]
+```
+
+- Via a class-level `[ReportingLevelAttribute]`
+  (overrides configuration and assembly level `[ReportingLevelAttribute]`)
+```csharp
+    [ReportingLevel(ReportingLevel.Feature)]
+    public class OidcService : Specifications
+```
+
+- Via the `[FeatureAttribute]`
+  (overrides configuration, class, and assembly level `[ReportingLevelAttribute]`)
+```csharp
+// Feature level grouping
+[Feature("Authorize", Level = ReportingLevel.Feature)]
+public void describe_authorize() { /* ... */ }
 ```
 
 More: [Reporting Levels](https://github.com/yozepi/Specs/wiki/Usage-Guide#reporting-levels)
 
-### Write your own entry point
+### Write your own entry point (MTP package only)
 
 By default the package generates `Main` for you. To host the framework yourself, set `<GenerateTestingPlatformEntryPoint>false</GenerateTestingPlatformEntryPoint>` in your project and call `AddSpecsBDD()`:
 
