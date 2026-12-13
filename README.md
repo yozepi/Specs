@@ -168,8 +168,13 @@ Using Specs:
 
 Contributing:
 
+- [Contributing Guide](.github/CONTRIBUTING.md): how to report issues and submit pull requests
 - [Building from Source](https://github.com/yozepi/Specs/wiki/Building-from-Source): clone, build, and test the repo
 - [Architecture](https://github.com/yozepi/Specs/wiki/Architecture), [Testing](https://github.com/yozepi/Specs/wiki/Testing), and the rest of the [wiki](https://github.com/yozepi/Specs/wiki)
+
+## Security
+
+To report a vulnerability, see the [Security Policy](.github/SECURITY.md). Please don't open a public issue.
 
 ## License
 

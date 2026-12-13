@@ -117,9 +117,13 @@ These rules apply to pages that already exist, not just to newly generated ones.
 - [Testing](Testing)
 - [Deployment](Deployment)
 - [Decision Log](Decision-Log)
+- [Contributing Guide](https://github.com/yozepi/Specs/blob/main/.github/CONTRIBUTING.md)
+- [Security Policy](https://github.com/yozepi/Specs/blob/main/.github/SECURITY.md)
 
 </details>
 ```
+
+- Add the Contributing Guide and Security Policy links to the end of the `Home.md` `## Contributing` list (see `### Contributing Section`) and to the end of the `_Sidebar.md` Contributing group (layout above).
 
 - If `Getting-Started.md` exists, rename it to `Building-from-Source.md` (`git mv`, to keep history) and update every link to it, including the wiki pages' Related Pages lists and the root `README.md` (`https://github.com/yozepi/Specs/wiki/Building-from-Source`). Leave no `Getting-Started` links anywhere. See `## Building-from-Source`.
 - On `Building-from-Source.md`, apply `### Audience Note`, `### Test Results`, and `### No Leftover TODOs`: replace the consumer blockquote, drop the results column and the solution totals sentence, and remove any `<!-- TODO ... -->` comments.
@@ -161,6 +165,10 @@ End `Home.md` with a `## Contributing` section: one informal sentence inviting c
 - [Testing](Testing): how the framework's own test suites are organized and run
 - [Deployment](Deployment): packaging, versioning, CI, and NuGet releases
 - [Decision Log](Decision-Log): architectural decisions and rationale
+- [Contributing Guide](https://github.com/yozepi/Specs/blob/main/.github/CONTRIBUTING.md): how to propose changes, coding conventions, and the pull request checklist
+- [Security Policy](https://github.com/yozepi/Specs/blob/main/.github/SECURITY.md): supported versions and how to report a vulnerability privately
+
+Link `CONTRIBUTING.md` and `SECURITY.md` with these absolute `https://github.com/yozepi/Specs/blob/main/.github/...` URLs (not repo-relative paths) so they resolve in the GitHub Wiki.
 
 ### Opening Section
 

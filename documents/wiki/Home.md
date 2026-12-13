@@ -146,3 +146,5 @@ Want to dig into how Specs works, or help make it better? Pull requests are welc
 - [Testing](Testing): how the framework's own test suites are organized and run
 - [Deployment](Deployment): packaging, versioning, CI, and NuGet releases
 - [Decision Log](Decision-Log): architectural decisions and rationale
+- [Contributing Guide](https://github.com/yozepi/Specs/blob/main/.github/CONTRIBUTING.md): how to propose changes, coding conventions, and the pull request checklist
+- [Security Policy](https://github.com/yozepi/Specs/blob/main/.github/SECURITY.md): supported versions and how to report a vulnerability privately
